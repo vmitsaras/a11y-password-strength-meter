@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { getPasswordStrength } from '../src/lib/password-strength.js';
+
+test('returns a neutral result for an empty password', () => {
+  const result = getPasswordStrength('');
+
+  assert.equal(result.score, 0);
+  assert.equal(result.maxScore, 5);
+  assert.equal(result.label, 'Not rated');
+  assert.equal(result.requirements.length, 5);
+  assert.ok(result.requirements.every((requirement) => !requirement.met));
+});
+
+test('scores each explainable requirement', () => {
+  const result = getPasswordStrength('CorrectHorse7!');
+
+  assert.equal(result.score, 5);
+  assert.equal(result.label, 'Very Strong');
+  assert.deepEqual(
+    result.requirements.map((requirement) => requirement.id),
+    ['length', 'uppercase', 'lowercase', 'number', 'symbol']
+  );
+  assert.ok(result.requirements.every((requirement) => requirement.met));
+});
+
+test('applies repeated character and common password penalties', () => {
+  const repeated = getPasswordStrength('AAAAAAAAAAAA1!');
+  const common = getPasswordStrength('password');
+
+  assert.equal(repeated.score, 3);
+  assert.equal(repeated.label, 'Fair');
+  assert.equal(common.score, 1);
+  assert.equal(common.label, 'Too Weak');
+});
+
+test('supports a positive custom minimum length', () => {
+  const result = getPasswordStrength('Aa1!', { minLength: 4 });
+  const lengthRequirement = result.requirements.find(
+    (requirement) => requirement.id === 'length'
+  );
+
+  assert.equal(lengthRequirement.label, 'At least 4 characters');
+  assert.equal(lengthRequirement.met, true);
+});
+
+test('falls back to the default minimum length for invalid options', () => {
+  const result = getPasswordStrength('Aa1!', { minLength: -1 });
+  const lengthRequirement = result.requirements.find(
+    (requirement) => requirement.id === 'length'
+  );
+
+  assert.equal(lengthRequirement.label, 'At least 12 characters');
+  assert.equal(lengthRequirement.met, false);
+});

@@ -17,7 +17,12 @@ The component also checks this relationship when it connects and adds the config
 The meter uses a native `<progress>` element with `value` and `max` attributes:
 
 ```html
-<progress value="3" max="5" aria-label="Password strength score"></progress>
+<progress
+  value="3"
+  max="5"
+  aria-label="Password strength score"
+  aria-valuetext="Fair, 3 of 5"
+></progress>
 ```
 
 The progress value is supported by visible text such as `Password strength: Fair` and `3 of 5 requirements met`, so the bar is not the only way to understand the state.

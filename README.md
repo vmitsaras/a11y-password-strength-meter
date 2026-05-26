@@ -27,23 +27,31 @@ Create a production build with:
 npm run build
 ```
 
+Run the dependency-free scoring tests with:
+
+```bash
+npm test
+```
+
 ## Project Structure
 
 ```txt
 .
-├── index.html
-├── package.json
-├── vite.config.js
-├── docs/
-│   └── accessibility-notes.md
-└── src/
-    ├── main.js
-    ├── components/
-    │   └── password-strength-meter.js
-    ├── lib/
-    │   └── password-strength.js
-    └── styles/
-        └── global.css
+|-- index.html
+|-- package.json
+|-- vite.config.js
+|-- docs/
+|   `-- accessibility-notes.md
+|-- src/
+|   |-- main.js
+|   |-- components/
+|   |   `-- password-strength-meter.js
+|   |-- lib/
+|   |   `-- password-strength.js
+|   `-- styles/
+|       `-- global.css
+`-- tests/
+    `-- password-strength.test.js
 ```
 
 ## Usage

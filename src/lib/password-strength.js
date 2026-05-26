@@ -23,7 +23,7 @@ const LABELS = [
 
 export function getPasswordStrength(password, options = {}) {
   const value = typeof password === 'string' ? password : '';
-  const minLength = Number(options.minLength) || DEFAULT_MIN_LENGTH;
+  const minLength = getMinLength(options.minLength);
 
   const requirements = [
     {
@@ -72,6 +72,16 @@ export function getPasswordStrength(password, options = {}) {
     label: LABELS[score - 1],
     requirements
   };
+}
+
+function getMinLength(value) {
+  const minLength = Number(value);
+
+  if (Number.isInteger(minLength) && minLength > 0) {
+    return minLength;
+  }
+
+  return DEFAULT_MIN_LENGTH;
 }
 
 function getPenalty(value) {

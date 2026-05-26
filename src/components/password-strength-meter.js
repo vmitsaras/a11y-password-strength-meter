@@ -132,11 +132,16 @@ class PasswordStrengthMeter extends HTMLElement {
     });
     const metCount = result.requirements.filter((requirement) => requirement.met).length;
 
-    this.meter.dataset.strength = toStrengthName(result.label);
+    this.meter.dataset.strength = result.score === 0 ? 'neutral' : toStrengthName(result.label);
     this.label.textContent = `Password strength: ${result.label}`;
     this.count.textContent = `${metCount} of ${result.maxScore} requirements met`;
     this.progress.value = result.score;
     this.progress.max = result.maxScore;
+    this.progress.textContent = `${result.score} of ${result.maxScore}`;
+    this.progress.setAttribute(
+      'aria-valuetext',
+      `${result.label}, ${result.score} of ${result.maxScore}`
+    );
     this.renderRequirements(result.requirements);
     if (announce) {
       this.announce(result.label);
