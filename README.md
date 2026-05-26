@@ -1,106 +1,55 @@
 # Password Strength Meter
 
-An accessible password strength meter built with **vanilla JavaScript**, **Web Components**, and **Vite**.
+An accessible password strength meter built with vanilla JavaScript, Web Components, and Vite.
 
-The component provides both visual and non-visual feedback, using native progress semantics, live announcements, and color-independent communication.
+The project is intentionally small: it demonstrates visual feedback, non-visual feedback, progress semantics, and color-independent communication without adding a frontend framework or authentication system.
 
-## Purpose
+## Features
 
-This project showcases how to build an accessible interactive form component without relying on React or a large framework.
+- Reusable `<password-strength-meter>` Web Component
+- Local-only password scoring with no logging, storage, or network calls
+- Native `<progress>` element for progress semantics
+- Visible strength label and requirement checklist
+- Polite live region announcements when the strength level changes
+- Keyboard-friendly form controls and visible focus styles
+- Reduced-motion friendly CSS
 
-It is intended for:
-
-- accessibility portfolio demos
-- frontend component practice
-- Web Component experimentation
-- progressive enhancement examples
-- CPACC / WAS accessibility learning material
-
-## Tech Stack
-
-- Vite
-- Vanilla JavaScript
-- Web Components
-- HTML
-- CSS
-- No frontend framework
-- No external UI library
-
-## Core Features
-
-- Custom `<password-strength-meter>` Web Component
-- Native password input support
-- Accessible strength feedback
-- Visual strength meter
-- Non-visual screen reader announcements
-- Color-independent communication
-- Keyboard-friendly form interaction
-- Reduced-motion friendly styling
-- Clear error/help text patterns
-
-## Accessibility Goals
-
-The component should demonstrate:
-
-- semantic HTML
-- accessible form labeling
-- proper password field associations
-- native `<progress>` semantics where useful
-- `aria-live` announcements for strength updates
-- visible text feedback in addition to color
-- no color-only communication
-- keyboard support
-- visible focus states
-- reduced motion support
-
-## Suggested Demo Content
-
-The demo page should include:
-
-- a password field
-- the password strength meter
-- helper text explaining requirements
-- live feedback such as:
-  - Very weak
-  - Weak
-  - Fair
-  - Good
-  - Strong
-- checklist-style feedback:
-  - At least 12 characters
-  - Includes uppercase letter
-  - Includes lowercase letter
-  - Includes number
-  - Includes symbol
-
-## Installation
+## Install
 
 ```bash
 npm install
 npm run dev
+```
 
-Folder Structure
-/
+Create a production build with:
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```txt
+.
 ├── index.html
 ├── package.json
 ├── vite.config.js
-├── src/
-│   ├── main.js
-│   ├── components/
-│   │   └── password-strength-meter.js
-│   ├── lib/
-│   │   └── password-strength.js
-│   └── styles/
-│       └── global.css
-└── docs/
-    └── accessibility-notes.md
+├── docs/
+│   └── accessibility-notes.md
+└── src/
+    ├── main.js
+    ├── components/
+    │   └── password-strength-meter.js
+    ├── lib/
+    │   └── password-strength.js
+    └── styles/
+        └── global.css
+```
 
-##Component API
-
-Example usage:
+## Usage
 
 ```html
-<label for="password">Password</label>
+<label for="password">Create password</label>
 <input
   id="password"
   name="password"
@@ -110,7 +59,8 @@ Example usage:
 />
 
 <p id="password-help">
-  Use at least 12 characters with a mix of letters, numbers, and symbols.
+  Use at least 12 characters with uppercase and lowercase letters, a number,
+  and a symbol.
 </p>
 
 <password-strength-meter
@@ -119,48 +69,39 @@ Example usage:
 ></password-strength-meter>
 ```
 
-## Atributes
-| Attribute     | Purpose                                               |
-| ------------- | ----------------------------------------------------- |
-| `for`         | ID of the password input the component should observe |
-| `feedback-id` | ID used for accessible feedback association           |
-| `min-length`  | Optional minimum password length                      |
-| `announce`    | Enables or disables live announcements                |
+Load the component from the app entry:
 
-Design Notes
+```js
+import './components/password-strength-meter.js';
+```
 
-The UI should not communicate strength through color alone.
+## Component API
 
-Use:
+| Attribute | Required | Description |
+| --- | --- | --- |
+| `for` | Yes | ID of the password input the component observes. |
+| `feedback-id` | No | ID assigned to the visible strength feedback. Defaults to `password-strength-feedback`. |
+| `min-length` | No | Minimum character count used by the length requirement. Defaults to `12`. |
+| `announce` | No | Set to `false` to disable polite live announcements. |
 
-text labels
-progress value
-checklist items
-icons only when paired with text
-clear state messages
+The component degrades gracefully if the target input is missing by showing an unavailable state instead of throwing an error.
 
-Avoid:
+## Scoring
 
-vague feedback like “bad password”
-color-only red/yellow/green states
-overly aggressive validation before the user starts typing
-hiding important feedback from assistive technologies
-Deployment
+The score is intentionally explainable. One point is available for each requirement:
 
-This project can be deployed as a static site to:
+- At least 12 characters by default
+- Includes an uppercase letter
+- Includes a lowercase letter
+- Includes a number
+- Includes a symbol
 
-Netlify
-Vercel
-GitHub Pages
-Cloudflare Pages
-Future Improvements
+Very common passwords and repeated character runs apply small penalties. Password values are never logged, stored, sent to an API, or written into DOM attributes.
 
-Only after the MVP works:
+## Accessibility
 
-copyable Web Component documentation page
-theme tokens
-form integration examples
-password visibility toggle
-validation summary example
-automated accessibility tests
-npm package build
+The demo connects the password input to helper text and visible feedback with `aria-describedby`. The meter uses a native `<progress>` element, visible text such as `Password strength: Fair`, and a checklist that says whether each requirement is met or still needed.
+
+Live announcements use `aria-live="polite"` and `aria-atomic="true"`. The component updates the live region only when the strength label changes, so normal typing does not repeat the same announcement unnecessarily.
+
+More detail is available in [docs/accessibility-notes.md](docs/accessibility-notes.md).

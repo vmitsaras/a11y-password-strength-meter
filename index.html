@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Accessible password strength meter demo using a vanilla Web Component."
+    />
+    <title>Accessible Password Strength Meter</title>
+    <link rel="stylesheet" href="src/styles/global.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="demo-panel" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Accessible Web Component demo</p>
+          <h1 id="page-title">Password strength meter</h1>
+          <p>
+            Type a sample password to see visual guidance, progress semantics,
+            and polite screen reader feedback working together.
+          </p>
+        </div>
+
+        <form class="password-demo" novalidate>
+          <div class="field-group">
+            <label for="password">Create password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              aria-describedby="password-help password-strength-feedback"
+            />
+            <p id="password-help" class="helper-text">
+              Use at least 12 characters with uppercase and lowercase letters,
+              a number, and a symbol.
+            </p>
+          </div>
+
+          <password-strength-meter
+            for="password"
+            feedback-id="password-strength-feedback"
+          >
+            <p id="password-strength-feedback">
+              Password strength: Not rated
+            </p>
+          </password-strength-meter>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
