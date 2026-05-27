@@ -41,6 +41,8 @@ The meter uses a native `<progress>` element with `value` and `max` attributes:
 
 The progress value is supported by visible text such as `Password strength: Fair` and `3 of 5 requirements met`, so the bar is not the only way to understand the state.
 
+If the configured password input is missing, the component keeps the authored feedback area visible and shows an unavailable message instead of failing silently. Requirement statuses reset to their needed state.
+
 ## Live Announcements
 
 The component includes a polite live region:
