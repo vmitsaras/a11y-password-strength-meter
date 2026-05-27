@@ -3,6 +3,7 @@ import { getPasswordStrength } from '../lib/password-strength.js';
 const DEFAULT_FEEDBACK_ID = 'password-strength-feedback';
 const REQUIREMENT_SELECTOR = '[data-requirement]';
 const authoredRequirementText = new WeakMap();
+const STRUCTURAL_ATTRIBUTES = ['for', 'feedback-id'];
 const LOCALIZED_ATTRIBUTES = [
   'strength-label-not-rated',
   'strength-label-too-weak',
@@ -73,10 +74,13 @@ class PasswordStrengthMeter extends HTMLElement {
     this.customMessages = isPlainObject(value) ? value : {};
 
     if (this.isConnected) {
-      this.disconnectInput();
-      this.render();
-      this.connectInput();
-      this.update();
+      this.refreshMessages();
+
+      if (this.input) {
+        this.update({ announce: false });
+      } else {
+        this.showUnavailableState(this.getUnavailableMessage());
+      }
     }
   }
 
@@ -94,15 +98,26 @@ class PasswordStrengthMeter extends HTMLElement {
     this.disconnectInput();
   }
 
-  attributeChangedCallback() {
-    if (!this.isConnected) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (!this.isConnected || oldValue === newValue) {
       return;
     }
 
-    this.disconnectInput();
-    this.render();
-    this.connectInput();
-    this.update();
+    if (STRUCTURAL_ATTRIBUTES.includes(name)) {
+      this.disconnectInput();
+      this.render();
+      this.connectInput();
+      this.update({ announce: false });
+      return;
+    }
+
+    this.refreshMessages();
+
+    if (this.input) {
+      this.update({ announce: false });
+    } else {
+      this.showUnavailableState(this.getUnavailableMessage());
+    }
   }
 
   get feedbackId() {
@@ -188,14 +203,14 @@ class PasswordStrengthMeter extends HTMLElement {
     const inputId = this.getAttribute('for');
 
     if (!inputId) {
-      this.showUnavailableState(this.resolvedMessages.errors.inputUnconfigured);
+      this.showUnavailableState(this.getUnavailableMessage());
       return;
     }
 
     this.input = document.getElementById(inputId);
 
     if (!this.input) {
-      this.showUnavailableState(this.resolvedMessages.errors.inputMissing);
+      this.showUnavailableState(this.getUnavailableMessage());
       return;
     }
 
@@ -351,6 +366,30 @@ class PasswordStrengthMeter extends HTMLElement {
       item.dataset.met = 'false';
       updateRequirementStatus(item, false, this.resolvedMessages);
     }
+  }
+
+  refreshMessages() {
+    if (this.progress) {
+      this.progress.setAttribute(
+        'aria-label',
+        this.resolvedMessages.aria.progressLabel
+      );
+    }
+
+    if (this.requirementsList) {
+      this.requirementsList.setAttribute(
+        'aria-label',
+        this.resolvedMessages.aria.requirementsLabel
+      );
+    }
+  }
+
+  getUnavailableMessage() {
+    if (!this.getAttribute('for')) {
+      return this.resolvedMessages.errors.inputUnconfigured;
+    }
+
+    return this.resolvedMessages.errors.inputMissing;
   }
 
   get resolvedMessages() {

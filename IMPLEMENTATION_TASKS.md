@@ -13,7 +13,8 @@ package.json
 vite.config.js
 index.html
 src/main.js
-src/styles/global.css
+src/styles/demo.css
+src/styles/password-strength-meter.css
 
 ### Dependencies
 
@@ -42,7 +43,8 @@ Create the initial password form that will host the Web Component.
 Files Likely Affected
 index.html
 src/main.js
-src/styles/global.css
+src/styles/demo.css
+src/styles/password-strength-meter.css
 
 Dependencies
 
@@ -89,7 +91,7 @@ Suggested Return Shape
 {
   score: 3,
   maxScore: 5,
-  label: "Fair",
+  level: "fair",
   requirements: [
     {
       id: "length",
@@ -136,7 +138,7 @@ Render strength text, progress, and checklist feedback.
 
 Files Likely Affected
 src/components/password-strength-meter.js
-src/styles/global.css
+src/styles/password-strength-meter.css
 
 Dependencies
 
@@ -191,7 +193,8 @@ Ensure the full demo works for keyboard and assistive technology users.
 Files Likely Affected
 index.html
 src/components/password-strength-meter.js
-src/styles/global.css
+src/styles/demo.css
+src/styles/password-strength-meter.css
 docs/accessibility-notes.md
 
 Dependencies
@@ -221,7 +224,8 @@ Objective
 Create a clean, modern, responsive demo page.
 
 Files Likely Affected
-src/styles/global.css
+src/styles/demo.css
+src/styles/password-strength-meter.css
 Dependencies
 
 Task 2

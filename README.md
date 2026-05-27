@@ -121,6 +121,8 @@ Load the reusable meter styles separately from demo-page styles:
 <link rel="stylesheet" href="src/styles/password-strength-meter.css" />
 ```
 
+The demo pages also load `src/styles/demo.css` for page layout and form styling. Component consumers only need `password-strength-meter.css` plus their own page styles.
+
 ## Component API
 
 | Attribute | Required | Description |
