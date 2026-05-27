@@ -77,29 +77,29 @@ npm test
 >
   <p id="password-strength-feedback">Password strength: Not rated</p>
   <ul class="strength-meter__requirements" aria-label="Password requirements">
-    <li data-id="length" data-met="false">
+    <li data-requirement="length" data-met="false">
       <span class="strength-meter__requirement-status">Needed</span>
       <span class="strength-meter__requirement-text">
         At least 12 characters
       </span>
     </li>
-    <li data-id="uppercase" data-met="false">
+    <li data-requirement="uppercase" data-met="false">
       <span class="strength-meter__requirement-status">Needed</span>
       <span class="strength-meter__requirement-text">
         Includes an uppercase letter
       </span>
     </li>
-    <li data-id="lowercase" data-met="false">
+    <li data-requirement="lowercase" data-met="false">
       <span class="strength-meter__requirement-status">Needed</span>
       <span class="strength-meter__requirement-text">
         Includes a lowercase letter
       </span>
     </li>
-    <li data-id="number" data-met="false">
+    <li data-requirement="number" data-met="false">
       <span class="strength-meter__requirement-status">Needed</span>
       <span class="strength-meter__requirement-text">Includes a number</span>
     </li>
-    <li data-id="symbol" data-met="false">
+    <li data-requirement="symbol" data-met="false">
       <span class="strength-meter__requirement-status">Needed</span>
       <span class="strength-meter__requirement-text">Includes a symbol</span>
     </li>
@@ -124,7 +124,7 @@ import './components/password-strength-meter.js';
 
 The component degrades gracefully if the target input is missing by showing an unavailable state instead of throwing an error.
 
-The requirement checklist is authored in the HTML. Include only the supported requirement IDs you want the meter to score: `length`, `uppercase`, `lowercase`, `number`, and `symbol`.
+The requirement checklist is authored in the HTML. Include only the supported `data-requirement` values you want the meter to score: `length`, `uppercase`, `lowercase`, `number`, and `symbol`.
 
 ## Scoring
 

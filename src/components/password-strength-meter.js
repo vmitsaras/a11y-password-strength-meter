@@ -1,6 +1,7 @@
 import { getPasswordStrength } from '../lib/password-strength.js';
 
 const DEFAULT_FEEDBACK_ID = 'password-strength-feedback';
+const REQUIREMENT_SELECTOR = '[data-requirement]';
 
 class PasswordStrengthMeter extends HTMLElement {
   static observedAttributes = ['for', 'feedback-id', 'min-length', 'announce'];
@@ -172,7 +173,9 @@ class PasswordStrengthMeter extends HTMLElement {
     }
 
     const existingItems = new Map(
-      [...this.requirementsList.children].map((item) => [item.dataset.id, item])
+      [...this.requirementsList.querySelectorAll(REQUIREMENT_SELECTOR)].map(
+        (item) => [item.dataset.requirement, item]
+      )
     );
 
     for (const requirement of requirements) {
@@ -189,7 +192,7 @@ class PasswordStrengthMeter extends HTMLElement {
         item.querySelector('.strength-meter__requirement-text') ||
         document.createElement('span');
 
-      item.dataset.id = requirement.id;
+      item.dataset.requirement = requirement.id;
       item.dataset.met = String(requirement.met);
       status.className = 'strength-meter__requirement-status';
       status.textContent = requirement.met ? 'Met' : 'Needed';
@@ -205,10 +208,12 @@ class PasswordStrengthMeter extends HTMLElement {
       return [];
     }
 
-    return [...this.requirementsList.querySelectorAll('[data-id]')].map((item) => ({
-      id: item.dataset.id,
-      label: getRequirementText(item)
-    }));
+    return [...this.requirementsList.querySelectorAll(REQUIREMENT_SELECTOR)].map(
+      (item) => ({
+        id: item.dataset.requirement,
+        label: getRequirementText(item)
+      })
+    );
   }
 
   announce(label) {
@@ -233,7 +238,10 @@ class PasswordStrengthMeter extends HTMLElement {
       return;
     }
 
-    for (const item of this.requirementsList.querySelectorAll('[data-id]')) {
+    const requirementItems =
+      this.requirementsList.querySelectorAll(REQUIREMENT_SELECTOR);
+
+    for (const item of requirementItems) {
       const status = item.querySelector('.strength-meter__requirement-status');
 
       item.dataset.met = 'false';

@@ -16,7 +16,7 @@ The component also checks this relationship when it connects and adds the config
 
 The requirement checklist is present in the base HTML inside `<password-strength-meter>`. JavaScript enhances the existing list items instead of creating the checklist from scratch.
 
-Each active requirement uses a supported `data-id`. Omit a list item to omit that requirement from scoring.
+Each active requirement uses a supported `data-requirement` value. Omit a list item to omit that requirement from scoring.
 
 ## Progress Semantics
 
