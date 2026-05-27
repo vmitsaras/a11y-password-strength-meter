@@ -11,7 +11,13 @@ const COMMON_PASSWORDS = new Set([
 ]);
 
 const DEFAULT_MIN_LENGTH = 12;
-const MAX_SCORE = 5;
+const DEFAULT_REQUIREMENT_IDS = [
+  'length',
+  'uppercase',
+  'lowercase',
+  'number',
+  'symbol'
+];
 
 const LABELS = [
   'Too Weak',
@@ -21,42 +27,29 @@ const LABELS = [
   'Very Strong'
 ];
 
+const REQUIREMENT_CHECKS = {
+  length: (value, { minLength }) => value.length >= minLength,
+  uppercase: (value) => /[A-Z]/.test(value),
+  lowercase: (value) => /[a-z]/.test(value),
+  number: (value) => /\d/.test(value),
+  symbol: (value) => /[^A-Za-z0-9]/.test(value)
+};
+
 export function getPasswordStrength(password, options = {}) {
   const value = typeof password === 'string' ? password : '';
   const minLength = getMinLength(options.minLength);
+  const requirements = getRequirements(options.requirements, minLength).map(
+    (requirement) => ({
+      ...requirement,
+      met: REQUIREMENT_CHECKS[requirement.id](value, { minLength })
+    })
+  );
+  const maxScore = requirements.length;
 
-  const requirements = [
-    {
-      id: 'length',
-      label: `At least ${minLength} characters`,
-      met: value.length >= minLength
-    },
-    {
-      id: 'uppercase',
-      label: 'Includes an uppercase letter',
-      met: /[A-Z]/.test(value)
-    },
-    {
-      id: 'lowercase',
-      label: 'Includes a lowercase letter',
-      met: /[a-z]/.test(value)
-    },
-    {
-      id: 'number',
-      label: 'Includes a number',
-      met: /\d/.test(value)
-    },
-    {
-      id: 'symbol',
-      label: 'Includes a symbol',
-      met: /[^A-Za-z0-9]/.test(value)
-    }
-  ];
-
-  if (!value) {
+  if (!value || maxScore === 0) {
     return {
       score: 0,
-      maxScore: MAX_SCORE,
+      maxScore,
       label: 'Not rated',
       requirements
     };
@@ -64,14 +57,80 @@ export function getPasswordStrength(password, options = {}) {
 
   const metCount = requirements.filter((requirement) => requirement.met).length;
   const penalty = getPenalty(value);
-  const score = Math.max(1, Math.min(MAX_SCORE, metCount - penalty));
+  const score = Math.max(1, Math.min(maxScore, metCount - penalty));
 
   return {
     score,
-    maxScore: MAX_SCORE,
-    label: LABELS[score - 1],
+    maxScore,
+    label: getLabel(score, maxScore),
     requirements
   };
+}
+
+function getRequirements(requirements, minLength) {
+  const configuredRequirements = Array.isArray(requirements)
+    ? requirements
+    : DEFAULT_REQUIREMENT_IDS;
+  const seen = new Set();
+
+  return configuredRequirements
+    .map((requirement) => normalizeRequirement(requirement, minLength))
+    .filter((requirement) => {
+      if (!requirement || seen.has(requirement.id)) {
+        return false;
+      }
+
+      seen.add(requirement.id);
+      return true;
+    });
+}
+
+function normalizeRequirement(requirement, minLength) {
+  const id = typeof requirement === 'string' ? requirement : requirement?.id;
+
+  if (!id || !REQUIREMENT_CHECKS[id]) {
+    return null;
+  }
+
+  return {
+    id,
+    label: requirement?.label || getDefaultRequirementLabel(id, minLength),
+    met: false
+  };
+}
+
+function getDefaultRequirementLabel(id, minLength) {
+  const labels = {
+    length: `At least ${minLength} characters`,
+    uppercase: 'Includes an uppercase letter',
+    lowercase: 'Includes a lowercase letter',
+    number: 'Includes a number',
+    symbol: 'Includes a symbol'
+  };
+
+  return labels[id];
+}
+
+function getLabel(score, maxScore) {
+  const ratio = score / maxScore;
+
+  if (ratio <= 0.2) {
+    return LABELS[0];
+  }
+
+  if (ratio <= 0.4) {
+    return LABELS[1];
+  }
+
+  if (ratio <= 0.6) {
+    return LABELS[2];
+  }
+
+  if (ratio <= 0.8) {
+    return LABELS[3];
+  }
+
+  return LABELS[4];
 }
 
 function getMinLength(value) {

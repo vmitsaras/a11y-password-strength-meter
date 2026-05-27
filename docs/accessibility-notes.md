@@ -12,6 +12,12 @@ aria-describedby="password-help password-strength-feedback"
 
 The component also checks this relationship when it connects and adds the configured feedback ID if it is missing.
 
+## Authored Requirements
+
+The requirement checklist is present in the base HTML inside `<password-strength-meter>`. JavaScript enhances the existing list items instead of creating the checklist from scratch.
+
+Each active requirement uses a supported `data-id`. Omit a list item to omit that requirement from scoring.
+
 ## Progress Semantics
 
 The meter uses a native `<progress>` element with `value` and `max` attributes:

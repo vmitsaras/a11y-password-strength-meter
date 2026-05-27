@@ -54,3 +54,48 @@ test('falls back to the default minimum length for invalid options', () => {
   assert.equal(lengthRequirement.label, 'At least 12 characters');
   assert.equal(lengthRequirement.met, false);
 });
+
+test('scores only the configured requirements', () => {
+  const result = getPasswordStrength('lowercase-only', {
+    requirements: [
+      { id: 'lowercase', label: 'Has lowercase text' },
+      { id: 'number', label: 'Has a number' }
+    ]
+  });
+
+  assert.equal(result.maxScore, 2);
+  assert.equal(result.score, 1);
+  assert.equal(result.label, 'Fair');
+  assert.deepEqual(
+    result.requirements.map((requirement) => requirement.id),
+    ['lowercase', 'number']
+  );
+  assert.deepEqual(
+    result.requirements.map((requirement) => requirement.label),
+    ['Has lowercase text', 'Has a number']
+  );
+});
+
+test('ignores unknown and duplicate configured requirements', () => {
+  const result = getPasswordStrength('Aa1!', {
+    minLength: 4,
+    requirements: ['length', 'length', 'unknown', 'symbol']
+  });
+
+  assert.equal(result.maxScore, 2);
+  assert.deepEqual(
+    result.requirements.map((requirement) => requirement.id),
+    ['length', 'symbol']
+  );
+});
+
+test('supports an empty configured requirement list', () => {
+  const result = getPasswordStrength('CorrectHorse7!', {
+    requirements: []
+  });
+
+  assert.equal(result.score, 0);
+  assert.equal(result.maxScore, 0);
+  assert.equal(result.label, 'Not rated');
+  assert.deepEqual(result.requirements, []);
+});

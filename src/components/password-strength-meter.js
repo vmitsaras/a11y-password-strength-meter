@@ -46,6 +46,11 @@ class PasswordStrengthMeter extends HTMLElement {
   }
 
   render() {
+    const authoredLabel = findElementById(this, this.feedbackId);
+    const authoredRequirementsList = this.querySelector(
+      '.strength-meter__requirements'
+    );
+
     this.meter = document.createElement('div');
     this.meter.className = 'strength-meter';
     this.meter.dataset.strength = 'neutral';
@@ -53,10 +58,11 @@ class PasswordStrengthMeter extends HTMLElement {
     const summary = document.createElement('div');
     summary.className = 'strength-meter__summary';
 
-    this.label = document.createElement('p');
+    this.label = authoredLabel || document.createElement('p');
     this.label.className = 'strength-meter__label';
     this.label.id = this.feedbackId;
-    this.label.textContent = 'Password strength: Not rated';
+    this.label.textContent =
+      this.label.textContent.trim() || 'Password strength: Not rated';
 
     this.count = document.createElement('p');
     this.count.className = 'strength-meter__count';
@@ -65,12 +71,15 @@ class PasswordStrengthMeter extends HTMLElement {
     this.progress = document.createElement('progress');
     this.progress.className = 'strength-meter__progress';
     this.progress.value = 0;
-    this.progress.max = 5;
+    this.progress.max = 1;
     this.progress.setAttribute('aria-label', 'Password strength score');
 
-    this.requirementsList = document.createElement('ul');
-    this.requirementsList.className = 'strength-meter__requirements';
-    this.requirementsList.setAttribute('aria-label', 'Password requirements');
+    this.requirementsList = authoredRequirementsList;
+
+    if (this.requirementsList) {
+      this.requirementsList.className = 'strength-meter__requirements';
+      this.requirementsList.setAttribute('aria-label', 'Password requirements');
+    }
 
     this.liveRegion = document.createElement('p');
     this.liveRegion.className = 'visually-hidden';
@@ -78,7 +87,13 @@ class PasswordStrengthMeter extends HTMLElement {
     this.liveRegion.setAttribute('aria-atomic', 'true');
 
     summary.append(this.label, this.count);
-    this.meter.append(summary, this.progress, this.requirementsList, this.liveRegion);
+    this.meter.append(summary, this.progress);
+
+    if (this.requirementsList) {
+      this.meter.append(this.requirementsList);
+    }
+
+    this.meter.append(this.liveRegion);
     this.replaceChildren(this.meter);
   }
 
@@ -128,7 +143,8 @@ class PasswordStrengthMeter extends HTMLElement {
     }
 
     const result = getPasswordStrength(this.input.value, {
-      minLength: this.minLength
+      minLength: this.minLength,
+      requirements: this.getAuthoredRequirements()
     });
     const metCount = result.requirements.filter((requirement) => requirement.met).length;
 
@@ -136,7 +152,7 @@ class PasswordStrengthMeter extends HTMLElement {
     this.label.textContent = `Password strength: ${result.label}`;
     this.count.textContent = `${metCount} of ${result.maxScore} requirements met`;
     this.progress.value = result.score;
-    this.progress.max = result.maxScore;
+    this.progress.max = result.maxScore || 1;
     this.progress.textContent = `${result.score} of ${result.maxScore}`;
     this.progress.setAttribute(
       'aria-valuetext',
@@ -151,12 +167,21 @@ class PasswordStrengthMeter extends HTMLElement {
   }
 
   renderRequirements(requirements) {
+    if (!this.requirementsList) {
+      return;
+    }
+
     const existingItems = new Map(
       [...this.requirementsList.children].map((item) => [item.dataset.id, item])
     );
 
     for (const requirement of requirements) {
-      const item = existingItems.get(requirement.id) || document.createElement('li');
+      const item = existingItems.get(requirement.id);
+
+      if (!item) {
+        continue;
+      }
+
       const status =
         item.querySelector('.strength-meter__requirement-status') ||
         document.createElement('span');
@@ -172,11 +197,18 @@ class PasswordStrengthMeter extends HTMLElement {
       text.textContent = requirement.label;
 
       item.replaceChildren(status, text);
-
-      if (!item.parentElement) {
-        this.requirementsList.append(item);
-      }
     }
+  }
+
+  getAuthoredRequirements() {
+    if (!this.requirementsList) {
+      return [];
+    }
+
+    return [...this.requirementsList.querySelectorAll('[data-id]')].map((item) => ({
+      id: item.dataset.id,
+      label: getRequirementText(item)
+    }));
   }
 
   announce(label) {
@@ -191,10 +223,37 @@ class PasswordStrengthMeter extends HTMLElement {
   showUnavailableState(message) {
     this.meter.dataset.strength = 'neutral';
     this.label.textContent = message;
-    this.count.textContent = '0 of 5 requirements met';
+    this.count.textContent = `0 of ${this.getAuthoredRequirements().length} requirements met`;
     this.progress.value = 0;
-    this.requirementsList.replaceChildren();
+    this.resetRequirements();
   }
+
+  resetRequirements() {
+    if (!this.requirementsList) {
+      return;
+    }
+
+    for (const item of this.requirementsList.querySelectorAll('[data-id]')) {
+      const status = item.querySelector('.strength-meter__requirement-status');
+
+      item.dataset.met = 'false';
+
+      if (status) {
+        status.textContent = 'Needed';
+      }
+    }
+  }
+}
+
+function findElementById(root, id) {
+  return [...root.querySelectorAll('[id]')].find((element) => element.id === id);
+}
+
+function getRequirementText(item) {
+  return (
+    item.querySelector('.strength-meter__requirement-text')?.textContent.trim() ||
+    item.textContent.trim()
+  );
 }
 
 function toStrengthName(label) {
