@@ -49,7 +49,8 @@ src/
 ├── lib/
 │   └── password-strength.js
 └── styles/
-    └── global.css
+    ├── demo.css
+    └── password-strength-meter.css
 
 ```
 

@@ -50,7 +50,8 @@ npm test
 |   |-- lib/
 |   |   `-- password-strength.js
 |   `-- styles/
-|       `-- global.css
+|       |-- demo.css
+|       `-- password-strength-meter.css
 `-- tests/
     `-- password-strength.test.js
 ```
@@ -112,6 +113,12 @@ Load the component from the app entry:
 
 ```js
 import './components/password-strength-meter.js';
+```
+
+Load the reusable meter styles separately from demo-page styles:
+
+```html
+<link rel="stylesheet" href="src/styles/password-strength-meter.css" />
 ```
 
 ## Component API
