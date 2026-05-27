@@ -199,7 +199,7 @@ password-strength-meter {
   display: grid;
   grid-template-columns: 4.25rem 1fr;
   gap: 0.5rem;
-  align-items: start;
+  align-items: center;
   color: var(--color-muted);
 }
 
