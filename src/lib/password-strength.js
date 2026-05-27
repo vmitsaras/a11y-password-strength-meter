@@ -19,13 +19,14 @@ const DEFAULT_REQUIREMENT_IDS = [
   'symbol'
 ];
 
-const LABELS = [
-  'Too Weak',
-  'Weak',
-  'Fair',
-  'Strong',
-  'Very Strong'
-];
+const LEVELS = {
+  notRated: 'not-rated',
+  tooWeak: 'too-weak',
+  weak: 'weak',
+  fair: 'fair',
+  strong: 'strong',
+  veryStrong: 'very-strong'
+};
 
 const REQUIREMENT_CHECKS = {
   length: (value, { minLength }) => value.length >= minLength,
@@ -50,7 +51,7 @@ export function getPasswordStrength(password, options = {}) {
     return {
       score: 0,
       maxScore,
-      label: 'Not rated',
+      level: LEVELS.notRated,
       requirements
     };
   }
@@ -62,7 +63,7 @@ export function getPasswordStrength(password, options = {}) {
   return {
     score,
     maxScore,
-    label: getLabel(score, maxScore),
+    level: getLevel(score, maxScore),
     requirements
   };
 }
@@ -111,26 +112,26 @@ function getDefaultRequirementLabel(id, minLength) {
   return labels[id];
 }
 
-function getLabel(score, maxScore) {
+function getLevel(score, maxScore) {
   const ratio = score / maxScore;
 
   if (ratio <= 0.2) {
-    return LABELS[0];
+    return LEVELS.tooWeak;
   }
 
   if (ratio <= 0.4) {
-    return LABELS[1];
+    return LEVELS.weak;
   }
 
   if (ratio <= 0.6) {
-    return LABELS[2];
+    return LEVELS.fair;
   }
 
   if (ratio <= 0.8) {
-    return LABELS[3];
+    return LEVELS.strong;
   }
 
-  return LABELS[4];
+  return LEVELS.veryStrong;
 }
 
 function getMinLength(value) {

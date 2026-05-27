@@ -126,6 +126,86 @@ The component degrades gracefully if the target input is missing by showing an u
 
 The requirement checklist is authored in the HTML. Include only the supported `data-requirement` values you want the meter to score: `length`, `uppercase`, `lowercase`, `number`, and `symbol`.
 
+## Localization
+
+Most text can be localized directly in HTML. Requirement wording comes from `.strength-meter__requirement-text`, and component-generated text can be customized with attributes:
+
+```html
+<password-strength-meter
+  for="password"
+  feedback-id="password-strength-feedback"
+  strength-label-fair="Mittel"
+  met-text="Erfuellt"
+  needed-text="Fehlt"
+  strength-template="Passwortstaerke: {label}"
+  requirements-summary-template="{met} von {total} Anforderungen erfuellt"
+  live-template="Passwortstaerke: {label}"
+  progress-label="Passwortstaerke"
+  progress-value-template="{label}, {score} von {max}"
+></password-strength-meter>
+```
+
+Supported text attributes:
+
+| Attribute | Purpose |
+| --- | --- |
+| `strength-label-not-rated` | Label for the empty or unrated state. |
+| `strength-label-too-weak` | Label for the lowest rated state. |
+| `strength-label-weak` | Label for the weak state. |
+| `strength-label-fair` | Label for the fair state. |
+| `strength-label-strong` | Label for the strong state. |
+| `strength-label-very-strong` | Label for the strongest state. |
+| `met-text` | Checklist status text for met requirements. |
+| `needed-text` | Checklist status text for unmet requirements. |
+| `strength-template` | Visible strength text. Supports `{label}`. |
+| `requirements-summary-template` | Requirement count text. Supports `{met}` and `{total}`. |
+| `live-template` | Polite live announcement text. Supports `{label}`, `{score}`, `{max}`, `{met}`, and `{total}`. |
+| `progress-label` | Accessible name for the `<progress>` element. |
+| `progress-value-template` | Accessible progress value text. Supports `{label}`, `{score}`, and `{max}`. |
+| `requirements-label` | Accessible name for the requirement checklist. |
+| `input-unconfigured-message` | Fallback message when the component has no `for` attribute. |
+| `input-missing-message` | Fallback message when the target input is missing. |
+
+Apps can also assign a small messages object in JavaScript. Property values override attributes:
+
+```js
+const meter = document.querySelector('password-strength-meter');
+
+meter.messages = {
+  strengthLabels: {
+    notRated: 'Not rated',
+    tooWeak: 'Too weak',
+    weak: 'Weak',
+    fair: 'Fair',
+    strong: 'Strong',
+    veryStrong: 'Very strong'
+  },
+  requirementStatus: {
+    met: 'Met',
+    needed: 'Needed'
+  },
+  templates: {
+    strength: 'Password strength: {label}',
+    requirementsSummary: '{met} of {total} requirements met',
+    live: 'Password strength: {label}',
+    progressValue: '{label}, {score} of {max}'
+  },
+  aria: {
+    progressLabel: 'Password strength score',
+    requirementsLabel: 'Password requirements'
+  },
+  errors: {
+    inputUnconfigured: 'Password input is not configured.',
+    inputMissing: 'Password input is unavailable.'
+  },
+  requirements: {
+    length: 'At least 12 characters'
+  }
+};
+```
+
+Localization precedence is: built-in English defaults, authored HTML and attributes, then the JavaScript `messages` property.
+
 ## Scoring
 
 The score is intentionally explainable. One point is available for each authored requirement:
@@ -137,6 +217,8 @@ The score is intentionally explainable. One point is available for each authored
 - Includes a symbol
 
 Very common passwords and repeated character runs apply small penalties. Password values are never logged, stored, sent to an API, or written into DOM attributes.
+
+The scoring utility returns locale-neutral strength levels such as `not-rated`, `weak`, `fair`, and `very-strong`. The Web Component turns those levels into localized labels.
 
 ## Accessibility
 

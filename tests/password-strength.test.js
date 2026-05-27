@@ -8,7 +8,8 @@ test('returns a neutral result for an empty password', () => {
 
   assert.equal(result.score, 0);
   assert.equal(result.maxScore, 5);
-  assert.equal(result.label, 'Not rated');
+  assert.equal(result.level, 'not-rated');
+  assert.equal('label' in result, false);
   assert.equal(result.requirements.length, 5);
   assert.ok(result.requirements.every((requirement) => !requirement.met));
 });
@@ -17,7 +18,8 @@ test('scores each explainable requirement', () => {
   const result = getPasswordStrength('CorrectHorse7!');
 
   assert.equal(result.score, 5);
-  assert.equal(result.label, 'Very Strong');
+  assert.equal(result.level, 'very-strong');
+  assert.equal('label' in result, false);
   assert.deepEqual(
     result.requirements.map((requirement) => requirement.id),
     ['length', 'uppercase', 'lowercase', 'number', 'symbol']
@@ -30,9 +32,9 @@ test('applies repeated character and common password penalties', () => {
   const common = getPasswordStrength('password');
 
   assert.equal(repeated.score, 3);
-  assert.equal(repeated.label, 'Fair');
+  assert.equal(repeated.level, 'fair');
   assert.equal(common.score, 1);
-  assert.equal(common.label, 'Too Weak');
+  assert.equal(common.level, 'too-weak');
 });
 
 test('supports a positive custom minimum length', () => {
@@ -65,7 +67,7 @@ test('scores only the configured requirements', () => {
 
   assert.equal(result.maxScore, 2);
   assert.equal(result.score, 1);
-  assert.equal(result.label, 'Fair');
+  assert.equal(result.level, 'fair');
   assert.deepEqual(
     result.requirements.map((requirement) => requirement.id),
     ['lowercase', 'number']
@@ -96,6 +98,6 @@ test('supports an empty configured requirement list', () => {
 
   assert.equal(result.score, 0);
   assert.equal(result.maxScore, 0);
-  assert.equal(result.label, 'Not rated');
+  assert.equal(result.level, 'not-rated');
   assert.deepEqual(result.requirements, []);
 });

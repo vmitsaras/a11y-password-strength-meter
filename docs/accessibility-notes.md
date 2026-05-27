@@ -18,6 +18,12 @@ The requirement checklist is present in the base HTML inside `<password-strength
 
 Each active requirement uses a supported `data-requirement` value. Omit a list item to omit that requirement from scoring.
 
+## Localized Text
+
+Requirement wording is authored in the base HTML, so translated requirement text is visible before JavaScript runs. Component-generated text uses built-in English defaults unless customized with attributes or the `messages` property.
+
+Localized templates still include the same semantic values, such as `{label}`, `{met}`, `{total}`, `{score}`, and `{max}`. This keeps visible text, live announcements, and progress value text consistent across languages.
+
 ## Progress Semantics
 
 The meter uses a native `<progress>` element with `value` and `max` attributes:
@@ -52,7 +58,7 @@ Strength is communicated through multiple cues:
 - A visible text label
 - A numeric progress value
 - A requirement count
-- A checklist with `Met` or `Needed` text for each item
+- A checklist with localized status text for each item
 
 Color reinforces the state but is never the only indicator.
 
