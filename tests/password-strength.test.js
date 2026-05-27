@@ -37,6 +37,14 @@ test('applies repeated character and common password penalties', () => {
   assert.equal(common.level, 'too-weak');
 });
 
+test('does not reduce score when all requirements are met', () => {
+  const result = getPasswordStrength('AAAaaa111!!!');
+
+  assert.equal(result.maxScore, 5);
+  assert.equal(result.score, 5);
+  assert.equal(result.level, 'very-strong');
+});
+
 test('supports a positive custom minimum length', () => {
   const result = getPasswordStrength('Aa1!', { minLength: 4 });
   const lengthRequirement = result.requirements.find(
@@ -54,6 +62,38 @@ test('falls back to the default minimum length for invalid options', () => {
   );
 
   assert.equal(lengthRequirement.label, 'At least 12 characters');
+  assert.equal(lengthRequirement.met, false);
+});
+
+test('uses requirement-level minLength over global minLength', () => {
+  const result = getPasswordStrength('Abcdef1!', {
+    minLength: 12,
+    requirements: [
+      { id: 'length', minLength: 8 },
+      'uppercase',
+      'lowercase',
+      'number',
+      'symbol'
+    ]
+  });
+  const lengthRequirement = result.requirements.find(
+    (requirement) => requirement.id === 'length'
+  );
+
+  assert.equal(lengthRequirement.label, 'At least 8 characters');
+  assert.equal(lengthRequirement.met, true);
+});
+
+test('falls back to global minLength for invalid requirement-level minLength', () => {
+  const result = getPasswordStrength('Abcdef1!', {
+    minLength: 10,
+    requirements: [{ id: 'length', minLength: 'invalid' }]
+  });
+  const lengthRequirement = result.requirements.find(
+    (requirement) => requirement.id === 'length'
+  );
+
+  assert.equal(lengthRequirement.label, 'At least 10 characters');
   assert.equal(lengthRequirement.met, false);
 });
 

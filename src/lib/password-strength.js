@@ -42,7 +42,9 @@ export function getPasswordStrength(password, options = {}) {
   const requirements = getRequirements(options.requirements, minLength).map(
     (requirement) => ({
       ...requirement,
-      met: REQUIREMENT_CHECKS[requirement.id](value, { minLength })
+      met: REQUIREMENT_CHECKS[requirement.id](value, {
+        minLength: requirement.minLength ?? minLength
+      })
     })
   );
   const maxScore = requirements.length;
@@ -58,7 +60,10 @@ export function getPasswordStrength(password, options = {}) {
 
   const metCount = requirements.filter((requirement) => requirement.met).length;
   const penalty = getPenalty(value);
-  const score = Math.max(1, Math.min(maxScore, metCount - penalty));
+  const score =
+    metCount === maxScore
+      ? maxScore
+      : Math.max(1, Math.min(maxScore, metCount - penalty));
 
   return {
     score,
@@ -93,9 +98,12 @@ function normalizeRequirement(requirement, minLength) {
     return null;
   }
 
+  const requirementMinLength = getRequirementMinLength(requirement, minLength);
+
   return {
     id,
-    label: requirement?.label || getDefaultRequirementLabel(id, minLength),
+    label: requirement?.label || getDefaultRequirementLabel(id, requirementMinLength),
+    minLength: id === 'length' ? requirementMinLength : undefined,
     met: false
   };
 }
@@ -142,6 +150,17 @@ function getMinLength(value) {
   }
 
   return DEFAULT_MIN_LENGTH;
+}
+
+function getRequirementMinLength(requirement, fallbackMinLength) {
+  const configured = requirement?.minLength;
+  const minLength = Number(configured);
+
+  if (Number.isInteger(minLength) && minLength > 0) {
+    return minLength;
+  }
+
+  return fallbackMinLength;
 }
 
 function getPenalty(value) {

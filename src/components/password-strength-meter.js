@@ -321,10 +321,19 @@ class PasswordStrengthMeter extends HTMLElement {
     }
 
     return [...this.requirementsList.querySelectorAll(REQUIREMENT_SELECTOR)].map(
-      (item) => ({
-        id: item.dataset.requirement,
-        label: getRequirementText(item, this.resolvedMessages)
-      })
+      (item) => {
+        const requirement = {
+          id: item.dataset.requirement,
+          label: getRequirementText(item, this.resolvedMessages)
+        };
+        const lengthOverride = getRequirementMinLength(item);
+
+        if (lengthOverride !== undefined) {
+          requirement.minLength = lengthOverride;
+        }
+
+        return requirement;
+      }
     );
   }
 
@@ -412,6 +421,20 @@ function getRequirementText(item, messages) {
     messages.requirements[requirementId] ||
     authoredRequirementText.get(item)
   );
+}
+
+function getRequirementMinLength(item) {
+  if (item.dataset.requirement !== 'length') {
+    return undefined;
+  }
+
+  const parsed = Number(item.dataset.length);
+
+  if (Number.isInteger(parsed) && parsed > 0) {
+    return parsed;
+  }
+
+  return undefined;
 }
 
 function getVisibleRequirementText(item) {

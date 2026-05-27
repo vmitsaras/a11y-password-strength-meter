@@ -136,6 +136,15 @@ The component degrades gracefully if the target input is missing by showing an u
 
 The requirement checklist is authored in the HTML. Include only the supported `data-requirement` values you want the meter to score: `length`, `uppercase`, `lowercase`, `number`, and `symbol`.
 
+For the `length` requirement, you can override the threshold per checklist item with `data-length`. When present, it takes precedence over the component `min-length` attribute.
+
+```html
+<li data-requirement="length" data-length="16">
+  <span class="strength-meter__requirement-status">Needed</span>
+  <span class="strength-meter__requirement-text">At least 16 characters</span>
+</li>
+```
+
 ## Requirement Status Markup
 
 The simple demo uses text inside `.strength-meter__requirement-status`:
