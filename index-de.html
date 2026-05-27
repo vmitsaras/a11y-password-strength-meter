@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Barrierefreie Passwortstärkeanzeige mit Vanilla-Web-Component."
+    />
+    <title>Barrierefreie Passwortstärkeanzeige</title>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="demo-panel" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Demo einer barrierefreien Web Component</p>
+          <h1 id="page-title">Passwortstärkeanzeige</h1>
+          <p>
+            Gib ein Beispielpasswort ein, um visuelle Hinweise, semantischen
+            Fortschritt und höfliche Screenreader-Rückmeldungen zusammen zu
+            sehen.
+          </p>
+        </div>
+
+        <form class="password-demo" novalidate>
+          <div class="field-group">
+            <label for="password">Passwort erstellen</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              aria-describedby="password-help password-strength-feedback"
+            />
+            <p id="password-help" class="helper-text">
+              Verwende mindestens 12 Zeichen mit Groß- und Kleinbuchstaben,
+              einer Zahl und einem Sonderzeichen.
+            </p>
+          </div>
+
+          <password-strength-meter
+            for="password"
+            feedback-id="password-strength-feedback"
+            strength-label-not-rated="Nicht bewertet"
+            strength-label-too-weak="Zu schwach"
+            strength-label-weak="Schwach"
+            strength-label-fair="Mittel"
+            strength-label-strong="Stark"
+            strength-label-very-strong="Sehr stark"
+            met-text="Erfüllt"
+            needed-text="Fehlt"
+            strength-template="Passwortstärke: {label}"
+            requirements-summary-template="{met} von {total} Anforderungen erfüllt"
+            live-template="Passwortstärke: {label}"
+            progress-label="Passwortstärke"
+            progress-value-template="{label}, {score} von {max}"
+            requirements-label="Passwortanforderungen"
+          >
+            <p id="password-strength-feedback">Passwortstärke: Nicht bewertet</p>
+            <ul
+              class="strength-meter__requirements"
+              aria-label="Passwortanforderungen"
+            >
+              <li data-requirement="length">
+                <span class="strength-meter__requirement-status">Fehlt</span>
+                <span class="strength-meter__requirement-text">
+                  Mindestens 12 Zeichen
+                </span>
+              </li>
+              <li data-requirement="uppercase">
+                <span class="strength-meter__requirement-status">Fehlt</span>
+                <span class="strength-meter__requirement-text">
+                  Enthält einen Großbuchstaben
+                </span>
+              </li>
+              <li data-requirement="lowercase">
+                <span class="strength-meter__requirement-status">Fehlt</span>
+                <span class="strength-meter__requirement-text">
+                  Enthält einen Kleinbuchstaben
+                </span>
+              </li>
+              <li data-requirement="number">
+                <span class="strength-meter__requirement-status">Fehlt</span>
+                <span class="strength-meter__requirement-text">
+                  Enthält eine Zahl
+                </span>
+              </li>
+              <li data-requirement="symbol">
+                <span class="strength-meter__requirement-status">Fehlt</span>
+                <span class="strength-meter__requirement-text">
+                  Enthält ein Sonderzeichen
+                </span>
+              </li>
+            </ul>
+          </password-strength-meter>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

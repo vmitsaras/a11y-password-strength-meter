@@ -8,6 +8,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        german: resolve(root, 'index-de.html'),
         main: resolve(root, 'index.html'),
         statusIcons: resolve(root, 'status-icons.html')
       }
