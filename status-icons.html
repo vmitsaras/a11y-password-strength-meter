@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Accessible password strength meter demo with authored SVG status icons."
+    />
+    <title>Password Strength Meter With Status Icons</title>
+    <link rel="stylesheet" href="src/styles/global.css" />
+    <style>
+      .icon-status-demo .strength-meter__requirements li {
+        grid-template-columns: 1.75rem 1fr;
+      }
+
+      .icon-status-demo .strength-meter__requirement-status {
+        width: 1.75rem;
+        min-width: 1.75rem;
+        min-height: 1.75rem;
+        border: 0;
+        padding: 0;
+      }
+
+      .icon-status-demo [data-status-icon] {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+
+      .icon-status-demo [data-status-icon="needed"] {
+        color: var(--color-muted);
+      }
+
+      .icon-status-demo [data-status-icon="met"] {
+        display: none;
+        color: var(--color-good);
+      }
+
+      .icon-status-demo li[data-met="true"] [data-status-icon="needed"] {
+        display: none;
+      }
+
+      .icon-status-demo li[data-met="true"] [data-status-icon="met"] {
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="demo-panel" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Accessible Web Component demo</p>
+          <h1 id="page-title">Password strength meter with status icons</h1>
+          <p>
+            This variant keeps requirement status icons in HTML and lets CSS
+            switch between needed and met states.
+          </p>
+        </div>
+
+        <form class="password-demo" novalidate>
+          <div class="field-group">
+            <label for="password-icons">Create password</label>
+            <input
+              id="password-icons"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              aria-describedby="password-icons-help password-icons-strength-feedback"
+            />
+            <p id="password-icons-help" class="helper-text">
+              Use at least 12 characters with uppercase and lowercase letters,
+              a number, and a symbol.
+            </p>
+          </div>
+
+          <password-strength-meter
+            class="icon-status-demo"
+            for="password-icons"
+            feedback-id="password-icons-strength-feedback"
+          >
+            <p id="password-icons-strength-feedback">
+              Password strength: Not rated
+            </p>
+            <ul
+              class="strength-meter__requirements"
+              aria-label="Password requirements"
+            >
+              <li data-requirement="length" data-met="false">
+                <span
+                  class="strength-meter__requirement-status"
+                  aria-hidden="true"
+                >
+                  <svg
+                    data-status-icon="needed"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                  <svg
+                    data-status-icon="met"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 12 3 3 5-6"></path>
+                  </svg>
+                </span>
+                <span class="visually-hidden" data-requirement-status-text>
+                  Needed
+                </span>
+                <span class="strength-meter__requirement-text">
+                  At least 12 characters
+                </span>
+              </li>
+              <li data-requirement="uppercase" data-met="false">
+                <span
+                  class="strength-meter__requirement-status"
+                  aria-hidden="true"
+                >
+                  <svg
+                    data-status-icon="needed"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                  <svg
+                    data-status-icon="met"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 12 3 3 5-6"></path>
+                  </svg>
+                </span>
+                <span class="visually-hidden" data-requirement-status-text>
+                  Needed
+                </span>
+                <span class="strength-meter__requirement-text">
+                  Includes an uppercase letter
+                </span>
+              </li>
+              <li data-requirement="lowercase" data-met="false">
+                <span
+                  class="strength-meter__requirement-status"
+                  aria-hidden="true"
+                >
+                  <svg
+                    data-status-icon="needed"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                  <svg
+                    data-status-icon="met"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 12 3 3 5-6"></path>
+                  </svg>
+                </span>
+                <span class="visually-hidden" data-requirement-status-text>
+                  Needed
+                </span>
+                <span class="strength-meter__requirement-text">
+                  Includes a lowercase letter
+                </span>
+              </li>
+              <li data-requirement="number" data-met="false">
+                <span
+                  class="strength-meter__requirement-status"
+                  aria-hidden="true"
+                >
+                  <svg
+                    data-status-icon="needed"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                  <svg
+                    data-status-icon="met"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 12 3 3 5-6"></path>
+                  </svg>
+                </span>
+                <span class="visually-hidden" data-requirement-status-text>
+                  Needed
+                </span>
+                <span class="strength-meter__requirement-text">
+                  Includes a number
+                </span>
+              </li>
+              <li data-requirement="symbol" data-met="false">
+                <span
+                  class="strength-meter__requirement-status"
+                  aria-hidden="true"
+                >
+                  <svg
+                    data-status-icon="needed"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                  <svg
+                    data-status-icon="met"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 12 3 3 5-6"></path>
+                  </svg>
+                </span>
+                <span class="visually-hidden" data-requirement-status-text>
+                  Needed
+                </span>
+                <span class="strength-meter__requirement-text">
+                  Includes a symbol
+                </span>
+              </li>
+            </ul>
+          </password-strength-meter>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

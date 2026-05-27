@@ -38,6 +38,7 @@ npm test
 ```txt
 .
 |-- index.html
+|-- status-icons.html
 |-- package.json
 |-- vite.config.js
 |-- docs/
@@ -125,6 +126,36 @@ import './components/password-strength-meter.js';
 The component degrades gracefully if the target input is missing by showing an unavailable state instead of throwing an error.
 
 The requirement checklist is authored in the HTML. Include only the supported `data-requirement` values you want the meter to score: `length`, `uppercase`, `lowercase`, `number`, and `symbol`.
+
+## Requirement Status Markup
+
+The simple demo uses text inside `.strength-meter__requirement-status`:
+
+```html
+<li data-requirement="length">
+  <span class="strength-meter__requirement-status">Needed</span>
+  <span class="strength-meter__requirement-text">
+    At least 12 characters
+  </span>
+</li>
+```
+
+For SVGs, images, or custom markup, keep the visual status decorative and add a hidden status text node:
+
+```html
+<li data-requirement="length" data-met="false">
+  <span class="strength-meter__requirement-status" aria-hidden="true">
+    <svg data-status-icon="needed" viewBox="0 0 24 24">...</svg>
+    <svg data-status-icon="met" viewBox="0 0 24 24">...</svg>
+  </span>
+  <span class="visually-hidden" data-requirement-status-text>Needed</span>
+  <span class="strength-meter__requirement-text">
+    At least 12 characters
+  </span>
+</li>
+```
+
+The component updates `data-met` and `[data-requirement-status-text]` while preserving authored status markup. See [status-icons.html](status-icons.html) for a copyable SVG example with page-local CSS.
 
 ## Localization
 

@@ -18,6 +18,8 @@ The requirement checklist is present in the base HTML inside `<password-strength
 
 Each active requirement uses a supported `data-requirement` value. Omit a list item to omit that requirement from scoring.
 
+Requirement status can be plain text or authored visual markup. When SVGs or images are used, they should be decorative with `aria-hidden="true"` and paired with a visually hidden `[data-requirement-status-text]` node that JavaScript updates.
+
 ## Localized Text
 
 Requirement wording is authored in the base HTML, so translated requirement text is visible before JavaScript runs. Component-generated text uses built-in English defaults unless customized with attributes or the `messages` property.

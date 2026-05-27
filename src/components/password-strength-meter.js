@@ -288,23 +288,15 @@ class PasswordStrengthMeter extends HTMLElement {
         continue;
       }
 
-      const status =
-        item.querySelector('.strength-meter__requirement-status') ||
-        document.createElement('span');
-      const text =
-        item.querySelector('.strength-meter__requirement-text') ||
-        document.createElement('span');
+      const text = item.querySelector('.strength-meter__requirement-text');
 
       item.dataset.requirement = requirement.id;
       item.dataset.met = String(requirement.met);
-      status.className = 'strength-meter__requirement-status';
-      status.textContent = requirement.met
-        ? this.resolvedMessages.requirementStatus.met
-        : this.resolvedMessages.requirementStatus.needed;
-      text.className = 'strength-meter__requirement-text';
-      text.textContent = requirement.label;
+      updateRequirementStatus(item, requirement.met, this.resolvedMessages);
 
-      item.replaceChildren(status, text);
+      if (text && text.textContent.trim() !== requirement.label) {
+        text.textContent = requirement.label;
+      }
     }
   }
 
@@ -356,13 +348,8 @@ class PasswordStrengthMeter extends HTMLElement {
       this.requirementsList.querySelectorAll(REQUIREMENT_SELECTOR);
 
     for (const item of requirementItems) {
-      const status = item.querySelector('.strength-meter__requirement-status');
-
       item.dataset.met = 'false';
-
-      if (status) {
-        status.textContent = this.resolvedMessages.requirementStatus.needed;
-      }
+      updateRequirementStatus(item, false, this.resolvedMessages);
     }
   }
 
@@ -393,6 +380,28 @@ function getVisibleRequirementText(item) {
     item.querySelector('.strength-meter__requirement-text')?.textContent.trim() ||
     item.textContent.trim()
   );
+}
+
+function updateRequirementStatus(item, met, messages) {
+  const statusText = met
+    ? messages.requirementStatus.met
+    : messages.requirementStatus.needed;
+  const accessibleStatus = item.querySelector('[data-requirement-status-text]');
+
+  if (accessibleStatus) {
+    accessibleStatus.textContent = statusText;
+    return;
+  }
+
+  const visibleStatus = item.querySelector('.strength-meter__requirement-status');
+
+  if (visibleStatus && hasOnlyTextNodes(visibleStatus)) {
+    visibleStatus.textContent = statusText;
+  }
+}
+
+function hasOnlyTextNodes(element) {
+  return [...element.childNodes].every((node) => node.nodeType === 3);
 }
 
 function resolveMessages(element) {
