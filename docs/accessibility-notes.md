@@ -2,33 +2,27 @@
 
 ## Form Labeling
 
-The password input has a visible `<label>` connected with `for="password"`. It also uses `autocomplete="new-password"` so browsers and password managers understand the field purpose.
+The password input needs a visible `<label>` connected with `for` and `id`. Use `autocomplete="new-password"` so browsers and password managers understand the field purpose.
 
-The input references both helper text and strength feedback through `aria-describedby`:
+Connect helper text and visible strength feedback through `aria-describedby`:
 
 ```html
 aria-describedby="password-help password-strength-feedback"
 ```
 
-The component also checks this relationship when it connects and adds the configured feedback ID if it is missing.
+The component checks this relationship when it connects. If the configured feedback ID is missing from `aria-describedby`, it adds it and removes only that component-added ID during `destroy()`.
 
 ## Authored Requirements
 
-The requirement checklist is present in the base HTML inside `<password-strength-meter>`. JavaScript enhances the existing list items instead of creating the checklist from scratch.
+The requirement checklist is authored in base HTML inside `<password-strength-meter>`. JavaScript enhances the existing list instead of creating the checklist from scratch.
 
-Each active requirement uses a supported `data-requirement` value. Omit a list item to omit that requirement from scoring.
+Each active requirement uses a supported `data-requirement` value: `length`, `uppercase`, `lowercase`, `number`, or `symbol`. Omit a list item to omit that requirement from scoring.
 
-Requirement status can be plain text or authored visual markup. When SVGs or images are used, they should be decorative with `aria-hidden="true"` and paired with a visually hidden `[data-requirement-status-text]` node that JavaScript updates.
-
-## Localized Text
-
-Requirement wording is authored in the base HTML, so translated requirement text is visible before JavaScript runs. Component-generated text uses built-in English defaults unless customized with attributes or the `messages` property.
-
-Localized templates still include the same semantic values, such as `{label}`, `{met}`, `{total}`, `{score}`, and `{max}`. This keeps visible text, live announcements, and progress value text consistent across languages.
+Requirement status can be plain text or authored visual markup. When SVGs or images are used, keep them decorative with `aria-hidden="true"` and pair them with a hidden `[data-requirement-status-text]` node that JavaScript updates.
 
 ## Progress Semantics
 
-The meter uses a native `<progress>` element with `value` and `max` attributes:
+The meter renders a native `<progress>` element with `value`, `max`, an accessible name, and `aria-valuetext`:
 
 ```html
 <progress
@@ -41,19 +35,21 @@ The meter uses a native `<progress>` element with `value` and `max` attributes:
 
 The progress value is supported by visible text such as `Password strength: Fair` and `3 of 5 requirements met`, so the bar is not the only way to understand the state.
 
-If the configured password input is missing, the component keeps the authored feedback area visible and shows an unavailable message instead of failing silently. Requirement statuses reset to their needed state.
-
 ## Live Announcements
 
-The component includes a polite live region:
+The component renders a polite live region:
 
 ```html
-<p class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+<p
+  class="a11y-password-strength-meter__visually-hidden"
+  aria-live="polite"
+  aria-atomic="true"
+></p>
 ```
 
-Announcements are made only when the strength label changes. For example, moving from `Weak` to `Fair` announces the new strength, while additional typing that stays at `Fair` does not repeat the same message.
+Announcements are made only when the strength label changes. Normal typing that stays at the same level does not repeat the same message.
 
-The component does not use assertive announcements because password guidance during typing is helpful feedback, not an urgent interruption.
+Set `announce="false"` or pass `{ announce: false }` to disable live announcements when the surrounding form already announces equivalent guidance.
 
 ## Color-Independent Feedback
 
@@ -68,9 +64,21 @@ Color reinforces the state but is never the only indicator.
 
 ## Keyboard and Focus
 
-The demo uses native form controls, so keyboard interaction follows browser defaults. The password input has a visible `:focus-visible` outline and border change.
+The component observes a native password input, so keyboard interaction follows browser defaults. The demo pages include visible `:focus-visible` styling for the input.
 
 No clickable `div` elements, custom keyboard handlers, or unnecessary ARIA roles are used.
+
+## Lifecycle Events
+
+The component dispatches bubbling lifecycle events:
+
+- `a11y-password-strength-meter:init`
+- `a11y-password-strength-meter:change`
+- `a11y-password-strength-meter:destroy`
+
+Event detail includes the component instance. Change detail includes the score result and visible label, but never includes the password value.
+
+The exported `PASSWORD_STRENGTH_METER_EVENTS` object provides the same event names for consumers that prefer constants.
 
 ## Security Boundaries
 
@@ -80,4 +88,14 @@ The component reads the current password value only to calculate local UI feedba
 - Store password values
 - Send password values over the network
 - Put password values into DOM attributes
-- Include password values in feedback messages
+- Include password values in feedback messages or lifecycle event detail
+
+## Graceful Fallbacks
+
+The best fallback is authored HTML: a labeled password field, helper text, visible feedback, and a requirement checklist. If JavaScript does not run, users still see the static guidance.
+
+If the component cannot find a configured input, it shows an unavailable-state message and resets the progress and checklist state instead of throwing.
+
+## Testing Notes
+
+Still test the final form with your supported browsers and assistive technologies. At minimum, verify keyboard focus visibility, `aria-describedby` relationships, polite announcement timing, 200% zoom, 320px reflow, forced colors or high contrast, and reduced-motion settings.

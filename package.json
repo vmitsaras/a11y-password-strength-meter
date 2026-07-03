@@ -1,15 +1,69 @@
 {
   "name": "a11y-password-strength-meter",
   "version": "0.1.0",
-  "private": true,
+  "description": "Accessible password strength feedback for semantic password fields, built as a vanilla Web Component.",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "node --test"
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./docs": {
+      "types": "./dist/docs.d.ts",
+      "import": "./dist/docs.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsdown && npm run copy:assets",
+    "copy:assets": "node -e \"const fs = require('node:fs'); if (fs.existsSync('src/styles.css')) { fs.mkdirSync('dist', { recursive: true }); fs.copyFileSync('src/styles.css', 'dist/styles.css'); }\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "pack:check": "npm pack --dry-run",
+    "prepack": "npm run build",
+    "dev": "vite",
+    "demo:build": "vite build --outDir demo-dist --emptyOutDir",
+    "preview": "vite preview --outDir demo-dist",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run test && npm run typecheck && npm run build && changeset publish"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vmitsaras/a11y-password-strength-meter.git"
+  },
+  "keywords": [
+    "accessibility",
+    "password-strength",
+    "web-component",
+    "custom-elements",
+    "a11y"
+  ],
+  "author": "Vasilis Mitsaras",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/vmitsaras/a11y-password-strength-meter/issues"
+  },
+  "homepage": "https://vmitsaras.github.io/a11y-password-strength-meter/",
   "devDependencies": {
-    "vite": "^6.0.0"
+    "@changesets/cli": "^2.31.0",
+    "tsdown": "^0.22.3",
+    "typescript": "^6.0.3",
+    "vite": "^6.0.0",
+    "vitest": "^4.1.9"
   }
 }

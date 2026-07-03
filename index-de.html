@@ -9,7 +9,7 @@
     />
     <title>Barrierefreie Passwortstärkeanzeige</title>
     <link rel="stylesheet" href="src/styles/demo.css" />
-    <link rel="stylesheet" href="src/styles/password-strength-meter.css" />
+    <link rel="stylesheet" href="src/styles.css" />
   </head>
   <body>
     <main class="page-shell">
@@ -60,36 +60,36 @@
           >
             <p id="password-strength-feedback">Passwortstärke: Nicht bewertet</p>
             <ul
-              class="strength-meter__requirements"
+              class="a11y-password-strength-meter__requirements"
               aria-label="Passwortanforderungen"
             >
               <li data-requirement="length">
-                <span class="strength-meter__requirement-status">Fehlt</span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-status">Fehlt</span>
+                <span class="a11y-password-strength-meter__requirement-text">
                   Mindestens 12 Zeichen
                 </span>
               </li>
               <li data-requirement="uppercase">
-                <span class="strength-meter__requirement-status">Fehlt</span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-status">Fehlt</span>
+                <span class="a11y-password-strength-meter__requirement-text">
                   Enthält einen Großbuchstaben
                 </span>
               </li>
               <li data-requirement="lowercase">
-                <span class="strength-meter__requirement-status">Fehlt</span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-status">Fehlt</span>
+                <span class="a11y-password-strength-meter__requirement-text">
                   Enthält einen Kleinbuchstaben
                 </span>
               </li>
               <li data-requirement="number">
-                <span class="strength-meter__requirement-status">Fehlt</span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-status">Fehlt</span>
+                <span class="a11y-password-strength-meter__requirement-text">
                   Enthält eine Zahl
                 </span>
               </li>
               <li data-requirement="symbol">
-                <span class="strength-meter__requirement-status">Fehlt</span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-status">Fehlt</span>
+                <span class="a11y-password-strength-meter__requirement-text">
                   Enthält ein Sonderzeichen
                 </span>
               </li>
@@ -99,6 +99,6 @@
       </section>
     </main>
 
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/main.ts"></script>
   </body>
 </html>

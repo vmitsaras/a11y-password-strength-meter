@@ -1,0 +1,154 @@
+password-strength-meter {
+  display: block;
+}
+
+.a11y-password-strength-meter {
+  --a11y-password-strength-meter-radius: 999px;
+  --a11y-password-strength-meter-gap: 0.5rem;
+  --a11y-password-strength-meter-muted: var(--color-muted, #5b6475);
+  --a11y-password-strength-meter-neutral: var(--color-neutral, #6d7480);
+  --a11y-password-strength-meter-danger: var(--color-danger, #b3261e);
+  --a11y-password-strength-meter-warning: var(--color-warning, #946200);
+  --a11y-password-strength-meter-fair: #777000;
+  --a11y-password-strength-meter-good: var(--color-good, #176b45);
+  --a11y-password-strength-meter-strong: var(--color-strong, #0c492e);
+  --a11y-password-strength-meter-progress-track: var(
+    --color-progress-track,
+    #e5e9f2
+  );
+
+  --_radius: var(--a11y-password-strength-meter-radius);
+  --_gap: var(--a11y-password-strength-meter-gap);
+  --_muted: var(--a11y-password-strength-meter-muted);
+  --_neutral: var(--a11y-password-strength-meter-neutral);
+  --_danger: var(--a11y-password-strength-meter-danger);
+  --_warning: var(--a11y-password-strength-meter-warning);
+  --_fair: var(--a11y-password-strength-meter-fair);
+  --_good: var(--a11y-password-strength-meter-good);
+  --_strong: var(--a11y-password-strength-meter-strong);
+  --_progress-track: var(--a11y-password-strength-meter-progress-track);
+  --_meter-color: var(--_neutral);
+
+  display: grid;
+  gap: 0.85rem;
+  padding-top: 0.25rem;
+}
+
+.a11y-password-strength-meter__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_gap);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.a11y-password-strength-meter__label,
+.a11y-password-strength-meter__count {
+  margin: 0;
+}
+
+.a11y-password-strength-meter__label {
+  font-weight: 700;
+}
+
+.a11y-password-strength-meter__count {
+  color: var(--_muted);
+}
+
+.a11y-password-strength-meter__progress {
+  width: 100%;
+  height: 0.9rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--_radius);
+  background: var(--_progress-track);
+}
+
+.a11y-password-strength-meter__progress::-webkit-progress-bar {
+  border-radius: var(--_radius);
+  background: var(--_progress-track);
+}
+
+.a11y-password-strength-meter__progress::-webkit-progress-value {
+  border-radius: var(--_radius);
+  background: var(--_meter-color);
+}
+
+.a11y-password-strength-meter__progress::-moz-progress-bar {
+  border-radius: var(--_radius);
+  background: var(--_meter-color);
+}
+
+.a11y-password-strength-meter[data-strength="too-weak"] {
+  --_meter-color: var(--_danger);
+}
+
+.a11y-password-strength-meter[data-strength="weak"] {
+  --_meter-color: var(--_warning);
+}
+
+.a11y-password-strength-meter[data-strength="fair"] {
+  --_meter-color: var(--_fair);
+}
+
+.a11y-password-strength-meter[data-strength="strong"] {
+  --_meter-color: var(--_good);
+}
+
+.a11y-password-strength-meter[data-strength="very-strong"] {
+  --_meter-color: var(--_strong);
+}
+
+.a11y-password-strength-meter__requirements {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a11y-password-strength-meter__requirements li {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--_muted);
+}
+
+.a11y-password-strength-meter__requirement-status {
+  display: inline-grid;
+  min-width: 4.25rem;
+  min-height: 1.5rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.a11y-password-strength-meter__requirements li[data-met="true"] {
+  color: var(--_good);
+}
+
+.a11y-password-strength-meter__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a11y-password-strength-meter *,
+  .a11y-password-strength-meter *::before,
+  .a11y-password-strength-meter *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

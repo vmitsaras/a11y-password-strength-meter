@@ -9,13 +9,13 @@
     />
     <title>Password Strength Meter With Status Icons</title>
     <link rel="stylesheet" href="src/styles/demo.css" />
-    <link rel="stylesheet" href="src/styles/password-strength-meter.css" />
+    <link rel="stylesheet" href="src/styles.css" />
     <style>
-      .icon-status-demo .strength-meter__requirements li {
+      .icon-status-demo .a11y-password-strength-meter__requirements li {
         grid-template-columns: 1.75rem 1fr;
       }
 
-      .icon-status-demo .strength-meter__requirement-status {
+      .icon-status-demo .a11y-password-strength-meter__requirement-status {
         width: 1.75rem;
         min-width: 1.75rem;
         min-height: 1.75rem;
@@ -83,12 +83,12 @@
               Password strength: Not rated
             </p>
             <ul
-              class="strength-meter__requirements"
+              class="a11y-password-strength-meter__requirements"
               aria-label="Password requirements"
             >
               <li data-requirement="length" data-met="false">
                 <span
-                  class="strength-meter__requirement-status"
+                  class="a11y-password-strength-meter__requirement-status"
                   aria-hidden="true"
                 >
                   <svg
@@ -117,16 +117,16 @@
                     <path d="m8 12 3 3 5-6"></path>
                   </svg>
                 </span>
-                <span class="visually-hidden" data-requirement-status-text>
+                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
                   Needed
                 </span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-text">
                   At least 12 characters
                 </span>
               </li>
               <li data-requirement="uppercase" data-met="false">
                 <span
-                  class="strength-meter__requirement-status"
+                  class="a11y-password-strength-meter__requirement-status"
                   aria-hidden="true"
                 >
                   <svg
@@ -155,16 +155,16 @@
                     <path d="m8 12 3 3 5-6"></path>
                   </svg>
                 </span>
-                <span class="visually-hidden" data-requirement-status-text>
+                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
                   Needed
                 </span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-text">
                   Includes an uppercase letter
                 </span>
               </li>
               <li data-requirement="lowercase" data-met="false">
                 <span
-                  class="strength-meter__requirement-status"
+                  class="a11y-password-strength-meter__requirement-status"
                   aria-hidden="true"
                 >
                   <svg
@@ -193,16 +193,16 @@
                     <path d="m8 12 3 3 5-6"></path>
                   </svg>
                 </span>
-                <span class="visually-hidden" data-requirement-status-text>
+                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
                   Needed
                 </span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-text">
                   Includes a lowercase letter
                 </span>
               </li>
               <li data-requirement="number" data-met="false">
                 <span
-                  class="strength-meter__requirement-status"
+                  class="a11y-password-strength-meter__requirement-status"
                   aria-hidden="true"
                 >
                   <svg
@@ -231,16 +231,16 @@
                     <path d="m8 12 3 3 5-6"></path>
                   </svg>
                 </span>
-                <span class="visually-hidden" data-requirement-status-text>
+                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
                   Needed
                 </span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-text">
                   Includes a number
                 </span>
               </li>
               <li data-requirement="symbol" data-met="false">
                 <span
-                  class="strength-meter__requirement-status"
+                  class="a11y-password-strength-meter__requirement-status"
                   aria-hidden="true"
                 >
                   <svg
@@ -269,10 +269,10 @@
                     <path d="m8 12 3 3 5-6"></path>
                   </svg>
                 </span>
-                <span class="visually-hidden" data-requirement-status-text>
+                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
                   Needed
                 </span>
-                <span class="strength-meter__requirement-text">
+                <span class="a11y-password-strength-meter__requirement-text">
                   Includes a symbol
                 </span>
               </li>
@@ -282,6 +282,6 @@
       </section>
     </main>
 
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/main.ts"></script>
   </body>
 </html>

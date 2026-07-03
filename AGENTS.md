@@ -1,41 +1,34 @@
-
----
-
-## 2. AGENTS.md
-
-```md
 # AGENTS.md
 
 ## Project Vision
 
-Build a small, accessible password strength meter using vanilla JavaScript, Web Components, and Vite.
+Build a small, accessible password strength meter as a TypeScript-first, framework-agnostic Web Component package with preserved Vite demos.
 
-The goal is not to create a full authentication system.
+The goal is not to create a full authentication system. The goal is to showcase:
 
-The goal is to showcase:
+- Accessible visual feedback
+- Accessible non-visual feedback
+- Native progress semantics
+- Polite live announcements
+- Color-independent communication
+- Clean Web Component architecture
+- A predictable npm package surface
 
-- accessible visual feedback
-- accessible non-visual feedback
-- progress semantics
-- live announcements
-- color-independent communication
-- clean Web Component architecture
+Keep the project small, readable, portfolio-friendly, and package-friendly.
 
-Keep the project small, readable, and portfolio-friendly.
+## Rendering And Package Strategy
 
-## Rendering Strategy
+Use a static Vite app for local demos.
 
-Use a static Vite app.
+Ship the reusable package through ESM exports:
 
-No SSR is required.
+- `a11y-password-strength-meter`
+- `a11y-password-strength-meter/docs`
+- `a11y-password-strength-meter/styles.css`
 
-No React is required.
+No SSR is required. No React, Vue, Svelte, Solid, Astro runtime, or client-side framework is required because the project is centered on one reusable interactive component.
 
-No client-side framework is required because the project is centered on one reusable interactive component.
-
-Use progressive enhancement where possible.
-
-The base HTML should remain understandable even before JavaScript runs.
+Use progressive enhancement where possible. The base HTML should remain understandable before JavaScript runs.
 
 ## Architecture Rules
 
@@ -43,309 +36,149 @@ Use this structure:
 
 ```txt
 src/
-├── main.js
-├── components/
-│   └── password-strength-meter.js
+├── index.ts
+├── docs.ts
+├── main.ts
+├── styles.css
 ├── lib/
-│   └── password-strength.js
+│   └── password-strength.ts
 └── styles/
-    ├── demo.css
-    └── password-strength-meter.css
-
+    └── demo.css
+examples/
+└── basic/
+test/
+└── index.test.ts
 ```
-
-Component Rules
 
 The Web Component should:
 
-be named <password-strength-meter>
-observe a password input by ID
-keep password scoring logic outside the component
-render accessible feedback
-avoid unnecessary Shadow DOM complexity unless styling isolation is needed
-expose a small attribute-based API
-degrade gracefully if the target input is missing
+- Be named `<password-strength-meter>`
+- Observe a password input by ID
+- Keep password scoring logic outside the component
+- Render accessible feedback
+- Avoid unnecessary Shadow DOM complexity unless styling isolation is needed
+- Expose a small attribute/options API
+- Degrade gracefully if the target input is missing
+- Avoid auto-registering on package import
+- Provide `destroy()` cleanup
+- Avoid duplicate initialization
 
-Do not build a full design system.
+Do not build a full design system. Do not create generic abstractions before duplication exists.
 
-Do not create generic abstractions before duplication exists.
+## Public API
 
-Password Strength Logic
+`src/index.ts` should export:
 
-Keep the scoring simple and explainable.
+- `PasswordStrengthMeterElement`
+- `definePasswordStrengthMeter()`
+- `createPasswordStrengthMeter()`
+- `initPasswordStrengthMeters()`
+- `getPasswordStrength()`
+- Public option, instance, result, requirement, and message types
+
+Lifecycle events should bubble and include the instance in `detail`:
+
+- `a11y-password-strength-meter:init`
+- `a11y-password-strength-meter:change`
+- `a11y-password-strength-meter:destroy`
+
+Never include the password value in event detail.
+
+## Password Strength Logic
+
+Keep scoring simple and explainable.
 
 Recommended factors:
 
-length
-uppercase letters
-lowercase letters
-numbers
-symbols
-repeated character penalties
-very common password penalties, using a tiny local list only
+- Length
+- Uppercase letters
+- Lowercase letters
+- Numbers
+- Symbols
+- Repeated character penalties
+- Very common password penalties, using a tiny local list only
 
 Avoid complex entropy libraries in the MVP.
 
-Do not send passwords anywhere.
+Do not send passwords anywhere. Do not log passwords. Do not store passwords. Do not use external APIs.
 
-Do not log passwords.
-
-Do not store passwords.
-
-Do not use external APIs.
-
-Accessibility Requirements
+## Accessibility Requirements
 
 The component must support:
 
-proper <label> association for the password field
-visible helper text
-aria-describedby connecting the input to help and feedback
-a visible text strength label
-a native <progress> element or equivalent semantic meter pattern
-live announcements using aria-live="polite"
-no color-only communication
-keyboard-friendly interaction
-visible focus styles
-reduced motion support
-sufficient color contrast
+- Proper `<label>` association for the password field
+- Visible helper text
+- `aria-describedby` connecting the input to help and feedback
+- A visible text strength label
+- A native `<progress>` element or equivalent semantic meter pattern
+- Live announcements using `aria-live="polite"`
+- No color-only communication
+- Keyboard-friendly interaction
+- Visible focus styles in demos
+- Reduced motion support
+- Sufficient color contrast
 
-Progress Semantics
+Prefer native HTML where possible. Prefer `<progress>` for the MVP unless there is a clear reason not to.
 
-Prefer native HTML where possible.
-
-Use either:
-
-```html
-<progress value="3" max="5"></progress>
-
-<div role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3">
-```
-
-Prefer `<progress>` for the MVP unless there is a clear reason not to.
-
-The visual label must still be visible as text.
-
-Example:
-`Password strength: Good`
-
-## Announcements
-
-Use a polite live region.
-
-Do not announce on every keystroke if the message has not meaningfully changed.
-
-Only announce when the strength level changes.
-
-Example:
-
-```html
-<p aria-live="polite" aria-atomic="true">
-  Password strength: Good
-</p>
-``` 
-Avoid assertive announcements for normal typing feedback.
-
-Color-Independent Communication
-
-Do not rely only on red, yellow, or green.
-
-Every state must also include:
-
-text label
-progress value
-checklist state
-optional icon with accessible text or hidden decorative status
-
-Good:
-- "Password strength: Weak"
-- "Password strength: Fair"
-Strength: Fair — 3 of 5 requirements met
-
-Bad:
-Only changing the bar from red to yellow
+Announcements should use a polite live region and only occur when the strength level meaningfully changes.
 
 ## Styling Rules
 
 Use plain CSS.
 
-Use CSS custom properties for simple theming.
+Package CSS should:
 
-Example tokens:
+- Use `.a11y-password-strength-meter` as the BEM block
+- Use public custom properties prefixed with `--a11y-password-strength-meter-*`
+- Use private internal variables as `--_`
+- Respect `prefers-reduced-motion`
+- Avoid animation-heavy UI
 
-```css
-:root {
-  --meter-radius: 999px;
-  --meter-gap: 0.5rem;
-}
-```
+Avoid Tailwind unless explicitly requested later.
 
-Avoid Tailwind for this project unless explicitly requested later.
-
-Avoid animation-heavy UI.
-
-Respect reduced motion:
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms;
-    transition-duration: 0.01ms;
-  }
-}
-```
-
-JavaScript Rules
-
-Use modern browser APIs.
-
-Keep code readable.
-
-Prefer small functions.
-
-Avoid large dependencies.
-
-Do not use:
-
-React
-Vue
-Redux
-Zustand
-jQuery
-password strength npm libraries for MVP
-API routes
-backend services
-Security Rules
+## Security Rules
 
 Never:
 
-store the password
-send the password over the network
-log the password
-expose password values in DOM attributes
-include password values in error messages
-save password values to localStorage or sessionStorage
+- Store the password
+- Send the password over the network
+- Log the password
+- Expose password values in DOM attributes
+- Include password values in error messages or lifecycle event detail
+- Save password values to `localStorage` or `sessionStorage`
 
-The strength meter is only local UI guidance.
+The strength meter is only local UI guidance. It is not a complete security system.
 
-It is not a complete security system.
+## Verification Checklist
 
-Performance Rules
+Before marking work complete, verify:
 
-The component should:
+- `npm run typecheck`
+- `npm run test`
+- `npm run build`
+- `npm run pack:check`
+- `npm run demo:build`
 
-load minimal JavaScript
-avoid heavy libraries
-avoid unnecessary re-renders
-debounce only if needed
-use efficient DOM updates
-keep CSS small
-Testing Checklist
+If the local npm cache blocks `pack:check` with root-owned files, use:
 
-Before marking the MVP complete, verify:
+```bash
+npm --cache /private/tmp/a11y-password-strength-meter-npm-cache run pack:check
+```
 
-password input has an accessible name
-helper text is connected with aria-describedby
-feedback is visible on screen
-feedback is announced to screen readers
-strength is not communicated by color alone
-the component works with keyboard only
-focus styles are visible
-empty input has a neutral state
-no password value is logged
-no password value is stored
-build passes with npm run build
-Agent Responsibilities
-Planner Agent
-
-Controls scope.
-
-Responsibilities:
-
-keep the MVP small
-prevent unnecessary features
-maintain ROADMAP.md
-split work into safe tasks
-Architect Agent
-
-Defines structure.
-
-Responsibilities:
-
-choose component boundaries
-decide whether Shadow DOM is needed
-define data flow
-keep scoring logic separate from rendering
-Builder Agent
-
-Implements small tasks.
-
-Responsibilities:
-
-follow IMPLEMENTATION_TASKS.md
-avoid scope creep
-write readable code
-update docs when behavior changes
-Accessibility Reviewer
-
-Reviews accessibility.
-
-Responsibilities:
-
-check semantic HTML
-check form labeling
-check live announcements
-check progress semantics
-check color-independent communication
-check keyboard support
-check visible focus states
-Performance Reviewer
-
-Reviews performance.
-
-Responsibilities:
-
-check bundle size
-remove unnecessary dependencies
-avoid framework creep
-confirm no heavy animation libraries are added
-Merge Reviewer
-
-Final consistency check.
-
-Responsibilities:
-
-verify project runs
-verify docs match implementation
-verify accessibility checklist is complete
-verify no passwords are logged or stored
-Anti-Patterns
+## Anti-Patterns
 
 Do not add:
 
-React
-Redux
-authentication
-real user accounts
-backend password validation
-password storage
-password submission
-complex routing
-design-system architecture
-unnecessary API routes
-excessive animation
-complex scoring algorithms
-external password checking services in MVP
-Definition of Done
-
-The MVP is done when:
-
-the Vite app runs
-the Web Component works
-the strength meter updates visually
-the strength meter updates non-visually
-progress semantics are present
-feedback does not rely on color alone
-the component is documented
-accessibility notes are included
-production build succeeds
+- React
+- Redux
+- Authentication
+- Real user accounts
+- Backend password validation
+- Password storage
+- Password submission
+- Complex routing
+- Design-system architecture
+- Unnecessary API routes
+- Excessive animation
+- Complex scoring algorithms
+- External password checking services
