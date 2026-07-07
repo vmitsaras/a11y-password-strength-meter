@@ -246,20 +246,23 @@ Build the published demo output with:
 npm run demo:build
 ```
 
-Build the GitHub Pages version with the project-page base path:
+Build the GitHub Pages branch-published output with the project-page base path:
 
 ```bash
-GITHUB_PAGES=true npm run demo:build
+npm run pages:build
 ```
 
 ## GitHub Pages Deployment
 
-This repo is configured for GitHub Actions deployment. The workflow builds the Vite demo into `demo-dist`, adds `.nojekyll`, and uploads that folder to GitHub Pages.
+This repo publishes the built Vite demo from a dedicated `gh-pages` branch. The `pages:build` script builds the demo into `demo-dist`, uses the `/a11y-password-strength-meter/` project-page base path, and writes `demo-dist/.nojekyll`.
+
+Publish the contents of `demo-dist` to the root of the `gh-pages` branch. Do not point GitHub Pages at `main` or `/docs`; the root files are source demos and `docs/` contains markdown QA/accessibility notes.
 
 Repository settings should use:
 
-- Pages source: GitHub Actions.
-- Branch trigger: `main`.
+- Pages source: Deploy from a branch.
+- Branch: `gh-pages`.
+- Folder: `/ (root)`.
 - Expected URL: `https://vmitsaras.github.io/a11y-password-strength-meter/`.
 
 ## Docs Metadata
@@ -279,7 +282,7 @@ npm run typecheck
 npm run test
 npm run build
 npm run pack:check
-npm run demo:build
+npm run pages:build
 ```
 
 Manual QA guidance is available in [docs/manual-qa-script.md](docs/manual-qa-script.md) and [docs/accessibility-test-scenarios.md](docs/accessibility-test-scenarios.md).

@@ -37,6 +37,7 @@
     "prepack": "npm run build",
     "dev": "vite",
     "demo:build": "vite build --outDir demo-dist --emptyOutDir",
+    "pages:build": "GITHUB_PAGES=true vite build --outDir demo-dist --emptyOutDir && node -e \"require('node:fs').writeFileSync('demo-dist/.nojekyll', '')\"",
     "preview": "vite preview --outDir demo-dist",
     "changeset": "changeset",
     "version-packages": "changeset version",
