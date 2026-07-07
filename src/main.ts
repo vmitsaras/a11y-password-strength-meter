@@ -1,3 +1,3 @@
-import { definePasswordStrengthMeter } from "./index";
+import { initPasswordStrengthMeters } from "./index";
 
-definePasswordStrengthMeter();
+initPasswordStrengthMeters();

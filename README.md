@@ -1,6 +1,6 @@
 # A11y Password Strength Meter
 
-Accessible password strength feedback for semantic password fields, built as a vanilla Web Component.
+Accessible password strength feedback for semantic password fields, built as a vanilla TypeScript plugin.
 
 The package is intentionally small. It provides visual feedback, non-visual feedback, native progress semantics, a requirement checklist, and polite live announcements without a framework, backend service, external password API, password storage, or password-strength dependency.
 
@@ -20,16 +20,12 @@ yarn add a11y-password-strength-meter
 
 ## Usage
 
-Register the custom element explicitly, then initialize the meters in the current document. Importing the package does not auto-register the component.
+Author a data-root element near the password field, then initialize the meters in the current document. Importing the package does not auto-initialize the plugin.
 
 ```ts
-import {
-  definePasswordStrengthMeter,
-  initPasswordStrengthMeters
-} from "a11y-password-strength-meter";
+import { initPasswordStrengthMeters } from "a11y-password-strength-meter";
 import "a11y-password-strength-meter/styles.css";
 
-definePasswordStrengthMeter();
 initPasswordStrengthMeters();
 ```
 
@@ -41,7 +37,7 @@ Import the default styles when you want the packaged visual treatment:
 import "a11y-password-strength-meter/styles.css";
 ```
 
-The component styles use the `.a11y-password-strength-meter` BEM block. Public custom properties are prefixed with `--a11y-password-strength-meter-*`:
+The plugin styles use the `.a11y-password-strength-meter` BEM block. Public custom properties are prefixed with `--a11y-password-strength-meter-*`:
 
 ```css
 .a11y-password-strength-meter {
@@ -75,9 +71,10 @@ Author the password field, helper text, visible feedback, and requirement checkl
   and a symbol.
 </p>
 
-<password-strength-meter
-  for="password"
-  feedback-id="password-strength-feedback"
+<div
+  data-a11y-password-strength-meter
+  data-input-id="password"
+  data-feedback-id="password-strength-feedback"
 >
   <p id="password-strength-feedback">Password strength: Not rated</p>
   <ul
@@ -125,39 +122,33 @@ Author the password field, helper text, visible feedback, and requirement checkl
       </span>
     </li>
   </ul>
-</password-strength-meter>
+</div>
 ```
 
-Supported `data-requirement` values are `length`, `uppercase`, `lowercase`, `number`, and `symbol`. For the length requirement, `data-length` overrides the component-level `min-length`.
+Supported `data-requirement` values are `length`, `uppercase`, `lowercase`, `number`, and `symbol`. For the length requirement, `data-length` overrides the plugin-level `minLength`.
 
 ## API
 
-### `PasswordStrengthMeterElement`
+### `A11yPasswordStrengthMeter`
 
-The custom element class. Instances expose:
+The plugin class for one `[data-a11y-password-strength-meter]` root. Instances expose:
 
-- `element`: the element itself.
+- `element`: the root element.
+- `root`: the root element.
 - `messages`: optional message overrides.
 - `update(options?)`: recalculates the UI from the observed input.
-- `destroy()`: removes input listeners, cleans component-added `aria-describedby` values, clears initialized state, and dispatches `a11y-password-strength-meter:destroy`.
-
-### `definePasswordStrengthMeter(tagName?)`
-
-Registers the custom element if it has not already been registered. The default tag name is `password-strength-meter`.
+- `destroy()`: removes input listeners, cleans plugin-added `aria-describedby` values, clears initialized state, and dispatches `a11y-password-strength-meter:destroy`.
 
 ### `createPasswordStrengthMeter(root, options?)`
 
-Configures and initializes one `PasswordStrengthMeterElement`. Duplicate initialization returns the existing instance.
+Configures and initializes one root element. Duplicate initialization returns the existing instance.
 
 ```ts
-import {
-  PasswordStrengthMeterElement,
-  createPasswordStrengthMeter
-} from "a11y-password-strength-meter";
+import { createPasswordStrengthMeter } from "a11y-password-strength-meter";
 
-const meter = document.querySelector("password-strength-meter");
+const meter = document.querySelector("[data-a11y-password-strength-meter]");
 
-if (meter instanceof PasswordStrengthMeterElement) {
+if (meter instanceof HTMLElement) {
   createPasswordStrengthMeter(meter, {
     inputId: "password",
     feedbackId: "password-strength-feedback",
@@ -169,7 +160,7 @@ if (meter instanceof PasswordStrengthMeterElement) {
 
 ### `initPasswordStrengthMeters(options?)`
 
-Defines `<password-strength-meter>` and initializes every matching element in the current document. In non-browser environments without `document`, it returns an empty array.
+Initializes every `[data-a11y-password-strength-meter]` root in the current document. In non-browser environments without `document`, it returns an empty array.
 
 ### `getPasswordStrength(password, options?)`
 
@@ -185,19 +176,25 @@ Exports the lifecycle event names:
 
 ## Options And Attributes
 
-| Option | Attribute | Description |
+| Option | Data attribute | Description |
 | --- | --- | --- |
-| `inputId` | `for` | ID of the password input the component observes. |
-| `feedbackId` | `feedback-id` | ID assigned to the visible strength feedback. Defaults to `password-strength-feedback`. |
-| `minLength` | `min-length` | Minimum character count for the length requirement. Defaults to `12`. |
-| `announce` | `announce` | Set to `false` to disable polite live announcements. |
-| `messages` | localized attributes | Overrides labels, templates, ARIA labels, error messages, or requirement text. |
+| `inputId` | `data-input-id` | ID of the password input the plugin observes. |
+| `feedbackId` | `data-feedback-id` | ID assigned to the visible strength feedback. Defaults to `password-strength-feedback`. |
+| `minLength` | `data-min-length` | Minimum character count for the length requirement. Defaults to `12`. |
+| `announce` | `data-announce` | Set to `false` to disable polite live announcements. |
+| `messages` | localized `data-*` attributes | Overrides labels, templates, ARIA labels, error messages, or requirement text. |
 
-Localized text can be customized with attributes such as `strength-label-fair`, `met-text`, `needed-text`, `strength-template`, `requirements-summary-template`, `live-template`, `progress-label`, `progress-value-template`, `requirements-label`, `input-unconfigured-message`, and `input-missing-message`.
+Localized text can be customized with data attributes such as `data-strength-label-fair`, `data-met-text`, `data-needed-text`, `data-strength-template`, `data-requirements-summary-template`, `data-live-template`, `data-progress-label`, `data-progress-value-template`, `data-requirements-label`, `data-input-unconfigured-message`, and `data-input-missing-message`.
+
+### Localization Dev Notes
+
+The localized demo in `localized.html` keeps the same scoring logic and changes only authored text plus message overrides. To achieve another locale, set the page or container `lang`, translate the label, helper text, feedback paragraph, and requirement text, then override the strength labels, status words, and templates with `data-*` attributes or the JavaScript `messages` option.
+
+Keep `aria-describedby` connected to both helper and feedback text so assistive technologies receive the localized instructions and current strength result.
 
 ## Events
 
-Lifecycle events bubble and include the component instance in `detail.instance`.
+Lifecycle events bubble and include the plugin instance in `detail.instance`.
 
 | Event | Detail |
 | --- | --- |
@@ -211,7 +208,7 @@ Event detail never includes the password value.
 
 - The password field needs a visible `<label>`.
 - Helper text and visible strength feedback should be connected with `aria-describedby`.
-- The component renders a native `<progress>` element with a visible strength label and count text.
+- The plugin renders a native `<progress>` element with a visible strength label and count text.
 - The polite live region announces only when the strength label changes.
 - Color is never the only state cue; the checklist and visible text remain available.
 - Keyboard behavior uses native form controls and browser defaults.
@@ -233,8 +230,8 @@ It never intentionally:
 
 ## Examples And Demos
 
-- [Basic package example](examples/basic): imports `../../dist/index.js` and `../../dist/styles.css`, so run `npm run build` first.
-- Root Vite demos: `index.html`, `index-de.html`, and `status-icons.html`.
+- Root Vite demos: `index.html`, `localized.html`, and `status-icons.html`.
+- Registration form demo: `register-form.html` combines A11y Form Validator with local password-strength feedback on a semantic signup form.
 - GitHub Pages demo: <https://vmitsaras.github.io/a11y-password-strength-meter/>.
 
 Run the local demo app with:

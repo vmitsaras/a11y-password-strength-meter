@@ -2,7 +2,7 @@
 
 ## Form Labeling
 
-The password input needs a visible `<label>` connected with `for` and `id`. Use `autocomplete="new-password"` so browsers and password managers understand the field purpose.
+The password input needs a visible `<label>` connected with matching `for` and `id` values. Use `autocomplete="new-password"` so browsers and password managers understand the field purpose.
 
 Connect helper text and visible strength feedback through `aria-describedby`:
 
@@ -10,19 +10,19 @@ Connect helper text and visible strength feedback through `aria-describedby`:
 aria-describedby="password-help password-strength-feedback"
 ```
 
-The component checks this relationship when it connects. If the configured feedback ID is missing from `aria-describedby`, it adds it and removes only that component-added ID during `destroy()`.
+When `data-feedback-id` or the `feedbackId` option points to a feedback element, the plugin keeps that feedback available to assistive technologies. If the feedback ID is missing from `aria-describedby`, the plugin adds it and removes only that plugin-added ID during `destroy()`.
 
 ## Authored Requirements
 
-The requirement checklist is authored in base HTML inside `<password-strength-meter>`. JavaScript enhances the existing list instead of creating the checklist from scratch.
+The requirement checklist is authored in base HTML inside a `[data-a11y-password-strength-meter]` root. JavaScript enhances the existing list instead of creating the checklist from scratch.
 
-Each active requirement uses a supported `data-requirement` value: `length`, `uppercase`, `lowercase`, `number`, or `symbol`. Omit a list item to omit that requirement from scoring.
+Each active requirement uses a supported `data-requirement` value: `length`, `uppercase`, `lowercase`, `number`, or `symbol`. Omit a list item to omit that requirement from scoring. For the length item, `data-length` can override the plugin-level `minLength`.
 
-Requirement status can be plain text or authored visual markup. When SVGs or images are used, keep them decorative with `aria-hidden="true"` and pair them with a hidden `[data-requirement-status-text]` node that JavaScript updates.
+Requirement status can be plain text or authored visual markup. When SVGs or images are used, keep them decorative with `aria-hidden="true"` and pair them with text that the plugin can update.
 
 ## Progress Semantics
 
-The meter renders a native `<progress>` element with `value`, `max`, an accessible name, and `aria-valuetext`:
+The plugin renders a native `<progress>` element with `value`, `max`, an accessible name, and `aria-valuetext`:
 
 ```html
 <progress
@@ -37,7 +37,7 @@ The progress value is supported by visible text such as `Password strength: Fair
 
 ## Live Announcements
 
-The component renders a polite live region:
+The plugin renders a polite live region:
 
 ```html
 <p
@@ -49,52 +49,52 @@ The component renders a polite live region:
 
 Announcements are made only when the strength label changes. Normal typing that stays at the same level does not repeat the same message.
 
-Set `announce="false"` or pass `{ announce: false }` to disable live announcements when the surrounding form already announces equivalent guidance.
+Set `data-announce="false"` or pass `{ announce: false }` to disable live announcements when the surrounding form already announces equivalent guidance.
 
 ## Color-Independent Feedback
 
 Strength is communicated through multiple cues:
 
-- A visible text label
-- A numeric progress value
-- A requirement count
-- A checklist with localized status text for each item
+- A visible text label.
+- A numeric progress value.
+- A requirement count.
+- A checklist with localized status text for each item.
 
 Color reinforces the state but is never the only indicator.
 
-## Keyboard and Focus
+## Keyboard And Focus
 
-The component observes a native password input, so keyboard interaction follows browser defaults. The demo pages include visible `:focus-visible` styling for the input.
+The plugin observes a native password input, so keyboard interaction follows browser defaults. The demo pages include visible `:focus-visible` styling for inputs, links, and controls.
 
-No clickable `div` elements, custom keyboard handlers, or unnecessary ARIA roles are used.
+No clickable `div` elements, custom keyboard handlers, or unnecessary ARIA roles are required for the core plugin behavior.
 
 ## Lifecycle Events
 
-The component dispatches bubbling lifecycle events:
+The plugin dispatches bubbling lifecycle events:
 
 - `a11y-password-strength-meter:init`
 - `a11y-password-strength-meter:change`
 - `a11y-password-strength-meter:destroy`
 
-Event detail includes the component instance. Change detail includes the score result and visible label, but never includes the password value.
+Event detail includes the plugin instance. Change detail includes the score result and visible label, but never includes the password value.
 
 The exported `PASSWORD_STRENGTH_METER_EVENTS` object provides the same event names for consumers that prefer constants.
 
 ## Security Boundaries
 
-The component reads the current password value only to calculate local UI feedback. It does not:
+The plugin reads the current password value only to calculate local UI feedback. It does not:
 
-- Log password values
-- Store password values
-- Send password values over the network
-- Put password values into DOM attributes
-- Include password values in feedback messages or lifecycle event detail
+- Log password values.
+- Store password values.
+- Send password values over the network.
+- Put password values into DOM attributes.
+- Include password values in feedback messages or lifecycle event detail.
 
 ## Graceful Fallbacks
 
 The best fallback is authored HTML: a labeled password field, helper text, visible feedback, and a requirement checklist. If JavaScript does not run, users still see the static guidance.
 
-If the component cannot find a configured input, it shows an unavailable-state message and resets the progress and checklist state instead of throwing.
+If the plugin cannot find a configured input, it shows an unavailable-state message and resets the progress and checklist state instead of throwing.
 
 ## Testing Notes
 

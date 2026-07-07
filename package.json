@@ -1,7 +1,7 @@
 {
   "name": "a11y-password-strength-meter",
-  "version": "0.1.0",
-  "description": "Accessible password strength feedback for semantic password fields, built as a vanilla Web Component.",
+  "version": "1.0.0",
+  "description": "Accessible password strength feedback for semantic password fields, built as a vanilla TypeScript plugin.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -49,11 +49,11 @@
   "keywords": [
     "accessibility",
     "password-strength",
-    "web-component",
-    "custom-elements",
+    "vanilla-js",
+    "typescript",
     "a11y"
   ],
-  "author": "Vasilis Mitsaras",
+  "author": "Vasileios Mitsaras",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/vmitsaras/a11y-password-strength-meter/issues"
@@ -61,6 +61,7 @@
   "homepage": "https://vmitsaras.github.io/a11y-password-strength-meter/",
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
+    "a11y-form-validator": "^1.0.19",
     "tsdown": "^0.22.3",
     "typescript": "^6.0.3",
     "vite": "^6.0.0",

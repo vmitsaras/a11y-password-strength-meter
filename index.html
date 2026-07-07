@@ -5,9 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Accessible password strength meter demo and package documentation."
+      content="Try a framework-free TypeScript plugin that adds visible password strength feedback, native progress semantics, and polite live announcements."
     />
-    <title>A11y Password Strength Meter Demo</title>
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://vmitsaras.github.io/a11y-password-strength-meter/"
+    />
+    <meta
+      property="og:title"
+      content="Accessible Password Feedback | A11y Password Strength Meter"
+    />
+    <meta
+      property="og:description"
+      content="Try a framework-free TypeScript plugin that adds visible password strength feedback, native progress semantics, and polite live announcements."
+    />
+    <meta
+      property="og:url"
+      content="https://vmitsaras.github.io/a11y-password-strength-meter/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A11y Password Strength Meter" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Accessible Password Feedback | A11y Password Strength Meter"
+    />
+    <meta
+      name="twitter:description"
+      content="Try a framework-free TypeScript plugin that adds visible password strength feedback, native progress semantics, and polite live announcements."
+    />
+    <title>Accessible Password Feedback | A11y Password Strength Meter</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/#webpage",
+            "url": "https://vmitsaras.github.io/a11y-password-strength-meter/",
+            "name": "Accessible Password Feedback | A11y Password Strength Meter",
+            "description": "Try a framework-free TypeScript plugin that adds visible password strength feedback, native progress semantics, and polite live announcements.",
+            "mainEntity": {
+              "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/#software"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/#software",
+            "name": "a11y-password-strength-meter",
+            "description": "Accessible password strength feedback for semantic password fields, built as a vanilla TypeScript plugin.",
+            "url": "https://www.npmjs.com/package/a11y-password-strength-meter",
+            "codeRepository": "https://github.com/vmitsaras/a11y-password-strength-meter",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "runtimePlatform": "Browser",
+            "version": "1.0.0",
+            "license": "MIT",
+            "keywords": [
+              "accessibility",
+              "password-strength",
+              "vanilla-js",
+              "typescript",
+              "a11y"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "Vasileios Mitsaras",
+              "url": "https://github.com/vmitsaras/",
+              "sameAs": [
+                "https://github.com/vmitsaras/",
+                "https://linkedin.com/in/vasilis-mitsaras"
+              ]
+            },
+            "sameAs": [
+              "https://github.com/vmitsaras/a11y-password-strength-meter",
+              "https://www.npmjs.com/package/a11y-password-strength-meter"
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="src/styles/demo.css" />
     <link rel="stylesheet" href="src/styles.css" />
   </head>
@@ -17,42 +94,58 @@
     <header class="site-header">
       <div class="page-shell page-shell--header">
         <nav class="site-nav" aria-label="Demo pages">
-          <a href="./">Default demo</a>
-          <a href="./index-de.html">German labels</a>
-          <a href="./status-icons.html">Status icons</a>
+          <a class="site-nav__brand" href="./" aria-current="page">
+            A11y Password Strength Meter
+          </a>
+          <div class="site-nav__links">
+            <a href="./localized.html">Localized labels</a>
+            <a href="./status-icons.html">Status icons</a>
+            <a href="./register-form.html">Register form</a>
+          </div>
         </nav>
 
         <div class="hero">
-          <p class="eyebrow">Framework-agnostic Web Component</p>
+          <p class="eyebrow">Framework-free TypeScript plugin</p>
           <h1 id="page-title">A11y Password Strength Meter</h1>
           <p>
-            Local password-strength guidance with native progress semantics,
-            authored requirement text, and polite live announcements.
+            Add local password-strength guidance to semantic password fields
+            with visible feedback, native progress semantics, requirement text,
+            and polite live announcements.
           </p>
-          <div class="hero-actions" aria-label="Project links">
+          <nav class="hero-actions" aria-label="Project links">
             <a href="https://github.com/vmitsaras/a11y-password-strength-meter">
-              GitHub
+              GitHub repository
             </a>
             <a href="https://www.npmjs.com/package/a11y-password-strength-meter">
-              npm
+              npm package
             </a>
-          </div>
+          </nav>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="page-shell demo-section" id="demo" aria-labelledby="demo-title">
-        <div class="demo-panel">
-          <div class="intro">
-            <p class="eyebrow">Live demo</p>
-            <h2 id="demo-title">Try the strength meter</h2>
-            <p>
-              Type a sample password to see visual guidance, progress
-              semantics, and screen reader feedback update together.
-            </p>
-          </div>
+      <section
+        class="page-shell demo-section"
+        id="demo"
+        aria-labelledby="demo-title"
+      >
+        <div class="demo-section__copy">
+          <p class="eyebrow">Live package demo</p>
+          <h2 id="demo-title">Try the strength meter</h2>
+          <p>
+            Type a sample password and watch the label, progress value,
+            requirement list, and polite live region update from the same local
+            scoring result.
+          </p>
+          <ul class="demo-cues">
+            <li>Authored HTML remains useful before JavaScript runs.</li>
+            <li>The password value stays local to the browser.</li>
+            <li>Text and progress communicate state without relying on color.</li>
+          </ul>
+        </div>
 
+        <div class="demo-panel">
           <form class="password-demo" novalidate>
             <div class="field-group">
               <label for="password">Create password</label>
@@ -69,9 +162,11 @@
               </p>
             </div>
 
-            <password-strength-meter
-              for="password"
-              feedback-id="password-strength-feedback"
+            <div
+              data-a11y-password-strength-meter
+              data-input-id="password"
+              data-feedback-id="password-strength-feedback"
+              data-min-length="16"
             >
               <p id="password-strength-feedback">
                 Password strength: Not rated
@@ -80,69 +175,79 @@
                 class="a11y-password-strength-meter__requirements"
                 aria-label="Password requirements"
               >
-                <li data-requirement="length" data-length="16">
-                  <span class="a11y-password-strength-meter__requirement-status">Needed</span>
+                <li data-requirement="length" data-length="16" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
                   <span class="a11y-password-strength-meter__requirement-text">
                     At least 16 characters
                   </span>
                 </li>
-                <li data-requirement="uppercase">
-                  <span class="a11y-password-strength-meter__requirement-status">Needed</span>
+                <li data-requirement="uppercase" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
                   <span class="a11y-password-strength-meter__requirement-text">
                     Includes an uppercase letter
                   </span>
                 </li>
-                <li data-requirement="lowercase">
-                  <span class="a11y-password-strength-meter__requirement-status">Needed</span>
+                <li data-requirement="lowercase" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
                   <span class="a11y-password-strength-meter__requirement-text">
                     Includes a lowercase letter
                   </span>
                 </li>
-                <li data-requirement="number">
-                  <span class="a11y-password-strength-meter__requirement-status">Needed</span>
+                <li data-requirement="number" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
                   <span class="a11y-password-strength-meter__requirement-text">
                     Includes a number
                   </span>
                 </li>
-                <li data-requirement="symbol">
-                  <span class="a11y-password-strength-meter__requirement-status">Needed</span>
+                <li data-requirement="symbol" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
                   <span class="a11y-password-strength-meter__requirement-text">
                     Includes a symbol
                   </span>
                 </li>
               </ul>
-            </password-strength-meter>
+            </div>
           </form>
         </div>
       </section>
 
-      <section class="content-band" aria-labelledby="quick-start-title">
-        <div class="page-shell docs-grid">
+      <section class="content-band" aria-labelledby="try-title">
+        <div class="page-shell docs-grid docs-grid--start">
+          <article class="docs-section" aria-labelledby="try-title">
+            <p class="eyebrow">Try it</p>
+            <h2 id="try-title">Useful checks</h2>
+            <ul class="plain-list">
+              <li>Leave the field empty and confirm it stays not rated.</li>
+              <li>Type <code>password</code> and notice the common-password penalty.</li>
+              <li>
+                Try <code>Password123!</code>, then a longer mixed password such
+                as <code>CorrectHorse12!Example</code>.
+              </li>
+              <li>
+                Use the keyboard to reach the field and confirm focus remains
+                visible.
+              </li>
+            </ul>
+          </article>
+
           <article class="docs-section" aria-labelledby="quick-start-title">
             <p class="eyebrow">Install</p>
             <h2 id="quick-start-title">Quick start</h2>
             <pre><code>npm install a11y-password-strength-meter</code></pre>
-            <pre><code>import {
-  definePasswordStrengthMeter,
-  initPasswordStrengthMeters
-} from "a11y-password-strength-meter";
+            <pre><code>import { initPasswordStrengthMeters } from "a11y-password-strength-meter";
 import "a11y-password-strength-meter/styles.css";
 
-definePasswordStrengthMeter();
 initPasswordStrengthMeters();</code></pre>
-          </article>
-
-          <article class="docs-section" aria-labelledby="api-title">
-            <p class="eyebrow">API</p>
-            <h2 id="api-title">Small package surface</h2>
-            <ul class="plain-list">
-              <li><code>PasswordStrengthMeterElement</code></li>
-              <li><code>definePasswordStrengthMeter()</code></li>
-              <li><code>createPasswordStrengthMeter()</code></li>
-              <li><code>initPasswordStrengthMeters()</code></li>
-              <li><code>getPasswordStrength()</code></li>
-              <li><code>PASSWORD_STRENGTH_METER_EVENTS</code></li>
-            </ul>
           </article>
         </div>
       </section>
@@ -164,9 +269,15 @@ initPasswordStrengthMeters();</code></pre>
   aria-describedby="password-help password-strength-feedback"
 /&gt;
 
-&lt;password-strength-meter
-  for="password"
-  feedback-id="password-strength-feedback"
+&lt;p id="password-help"&gt;
+  Use at least 12 characters with uppercase and lowercase letters,
+  a number, and a symbol.
+&lt;/p&gt;
+
+&lt;div
+  data-a11y-password-strength-meter
+  data-input-id="password"
+  data-feedback-id="password-strength-feedback"
 &gt;
   &lt;p id="password-strength-feedback"&gt;
     Password strength: Not rated
@@ -184,69 +295,121 @@ initPasswordStrengthMeters();</code></pre>
       &lt;/span&gt;
     &lt;/li&gt;
   &lt;/ul&gt;
-&lt;/password-strength-meter&gt;</code></pre>
+&lt;/div&gt;</code></pre>
         </div>
 
-        <aside class="docs-section docs-section--compact" aria-labelledby="notes-title">
-          <p class="eyebrow">Behavior</p>
-          <h2 id="notes-title">What it does</h2>
+        <aside
+          class="docs-section docs-section--compact"
+          aria-labelledby="a11y-title"
+        >
+          <p class="eyebrow">Accessibility</p>
+          <h2 id="a11y-title">What the plugin adds</h2>
           <ul class="plain-list">
-            <li>Renders a native <code>&lt;progress&gt;</code> element.</li>
-            <li>Updates visible strength and requirement text.</li>
-            <li>Uses a polite live region for level changes.</li>
-            <li>Dispatches bubbling init, change, and destroy events.</li>
-            <li>Does not store, send, or log password values.</li>
+            <li>Native <code>&lt;progress&gt;</code> with a useful text value.</li>
+            <li>Visible strength label and requirement count.</li>
+            <li>Requirement status text so color is only a reinforcement.</li>
+            <li>Polite announcements only when the strength label changes.</li>
+            <li>Fallback messaging when the configured input is unavailable.</li>
           </ul>
         </aside>
       </section>
 
       <section class="content-band" aria-labelledby="details-title">
-        <div class="page-shell docs-grid docs-grid--three">
-          <article class="docs-section" aria-labelledby="options-title">
-            <p class="eyebrow">Options</p>
-            <h2 id="options-title">Configuration</h2>
-            <ul class="plain-list">
-              <li><code>inputId</code> / <code>for</code></li>
-              <li><code>feedbackId</code> / <code>feedback-id</code></li>
-              <li><code>minLength</code> / <code>min-length</code></li>
-              <li><code>announce</code> / <code>announce</code></li>
-              <li><code>messages</code> or localized attributes</li>
-            </ul>
-          </article>
+        <div class="page-shell">
+          <div class="section-heading">
+            <p class="eyebrow">Package notes</p>
+            <h2 id="details-title">Small, local, and explicit</h2>
+          </div>
 
-          <article class="docs-section" aria-labelledby="events-title">
-            <p class="eyebrow">Events</p>
-            <h2 id="events-title">Lifecycle</h2>
-            <ul class="plain-list">
-              <li><code>a11y-password-strength-meter:init</code></li>
-              <li><code>a11y-password-strength-meter:change</code></li>
-              <li><code>a11y-password-strength-meter:destroy</code></li>
-            </ul>
-            <p>Event detail includes the instance, never the password value.</p>
-          </article>
+          <div class="docs-grid docs-grid--three">
+            <article class="docs-section" aria-labelledby="api-title">
+              <h3 id="api-title">API surface</h3>
+              <ul class="plain-list">
+                <li><code>A11yPasswordStrengthMeter</code></li>
+                <li><code>createPasswordStrengthMeter()</code></li>
+                <li><code>initPasswordStrengthMeters()</code></li>
+                <li><code>getPasswordStrength()</code></li>
+                <li><code>PASSWORD_STRENGTH_METER_EVENTS</code></li>
+              </ul>
+            </article>
 
-          <article class="docs-section" aria-labelledby="limits-title">
-            <p class="eyebrow">Limits</p>
-            <h2 id="limits-title">Not an auth system</h2>
-            <p>
-              The meter is local UI guidance. It does not submit passwords,
-              validate backend policy, store secrets, or check breached
-              password databases.
-            </p>
-          </article>
+            <article class="docs-section" aria-labelledby="events-title">
+              <h3 id="events-title">Lifecycle events</h3>
+              <ul class="plain-list">
+                <li><code>a11y-password-strength-meter:init</code></li>
+                <li><code>a11y-password-strength-meter:change</code></li>
+                <li><code>a11y-password-strength-meter:destroy</code></li>
+              </ul>
+              <p>Event detail includes the instance, never the password value.</p>
+            </article>
+
+            <article class="docs-section" aria-labelledby="limits-title">
+              <h3 id="limits-title">Security boundary</h3>
+              <p>
+                The meter is local UI guidance. It does not submit passwords,
+                validate backend policy, store secrets, or check breached
+                password databases.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="page-shell">
-        <p>
-          Built as a small TypeScript-first Web Component package. See the
-          README for full API, accessibility, and deployment notes.
-        </p>
+    <footer class="demo-footer" data-demo-footer>
+      <div class="demo-footer__inner">
+        <div class="demo-footer__brand">
+          <p class="demo-footer__eyebrow">Accessibility plugin demo</p>
+
+          <p class="demo-footer__credit">
+            <span class="demo-footer__plugin">
+              A11y Password Strength Meter
+            </span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            Built by
+            <a class="demo-footer__link" href="https://github.com/vmitsaras">
+              Vasileios Mitsaras
+            </a>
+          </p>
+
+          <p class="demo-footer__meta">
+            <span>a11y-password-strength-meter</span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            <span>MIT License</span>
+          </p>
+        </div>
+
+        <nav class="demo-footer__nav" aria-label="Project links">
+          <ul class="demo-footer__links">
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://github.com/vmitsaras/a11y-password-strength-meter"
+              >
+                GitHub repository
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://www.npmjs.com/package/a11y-password-strength-meter"
+              >
+                npm package
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://vmitsaras.github.io/a11y-password-strength-meter/"
+              >
+                Documentation
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
 
-    <script type="module" src="src/main.ts"></script>
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>

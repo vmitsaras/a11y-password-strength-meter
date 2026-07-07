@@ -5,283 +5,420 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Accessible password strength meter demo with authored SVG status icons."
+      content="See a password strength demo that pairs authored SVG status icons with hidden text updates and native progress semantics."
     />
-    <title>Password Strength Meter With Status Icons</title>
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://vmitsaras.github.io/a11y-password-strength-meter/status-icons.html"
+    />
+    <meta
+      property="og:title"
+      content="Status Icon Password Meter | A11y Password Strength Meter"
+    />
+    <meta
+      property="og:description"
+      content="See a password strength demo that pairs authored SVG status icons with hidden text updates and native progress semantics."
+    />
+    <meta
+      property="og:url"
+      content="https://vmitsaras.github.io/a11y-password-strength-meter/status-icons.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A11y Password Strength Meter" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Status Icon Password Meter | A11y Password Strength Meter"
+    />
+    <meta
+      name="twitter:description"
+      content="See a password strength demo that pairs authored SVG status icons with hidden text updates and native progress semantics."
+    />
+    <title>Status Icon Password Meter | A11y Password Strength Meter</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/status-icons.html#webpage",
+            "url": "https://vmitsaras.github.io/a11y-password-strength-meter/status-icons.html",
+            "name": "Status Icon Password Meter | A11y Password Strength Meter",
+            "description": "See a password strength demo that pairs authored SVG status icons with hidden text updates and native progress semantics.",
+            "mainEntity": {
+              "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/status-icons.html#software"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/status-icons.html#software",
+            "name": "a11y-password-strength-meter",
+            "description": "Accessible password strength feedback for semantic password fields, built as a vanilla TypeScript plugin.",
+            "url": "https://www.npmjs.com/package/a11y-password-strength-meter",
+            "codeRepository": "https://github.com/vmitsaras/a11y-password-strength-meter",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "runtimePlatform": "Browser",
+            "version": "0.1.0",
+            "license": "MIT",
+            "keywords": [
+              "accessibility",
+              "password-strength",
+              "vanilla-js",
+              "typescript",
+              "a11y"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "Vasilis Mitsaras"
+            },
+            "sameAs": [
+              "https://github.com/vmitsaras/a11y-password-strength-meter",
+              "https://www.npmjs.com/package/a11y-password-strength-meter"
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="src/styles/demo.css" />
     <link rel="stylesheet" href="src/styles.css" />
-    <style>
-      .icon-status-demo .a11y-password-strength-meter__requirements li {
-        grid-template-columns: 1.75rem 1fr;
-      }
-
-      .icon-status-demo .a11y-password-strength-meter__requirement-status {
-        width: 1.75rem;
-        min-width: 1.75rem;
-        min-height: 1.75rem;
-        border: 0;
-        padding: 0;
-      }
-
-      .icon-status-demo [data-status-icon] {
-        width: 1.5rem;
-        height: 1.5rem;
-      }
-
-      .icon-status-demo [data-status-icon="needed"] {
-        color: var(--color-muted);
-      }
-
-      .icon-status-demo [data-status-icon="met"] {
-        display: none;
-        color: var(--color-good);
-      }
-
-      .icon-status-demo li[data-met="true"] [data-status-icon="needed"] {
-        display: none;
-      }
-
-      .icon-status-demo li[data-met="true"] [data-status-icon="met"] {
-        display: inline-block;
-      }
-    </style>
   </head>
   <body>
-    <main class="page-shell">
-      <section class="demo-panel" aria-labelledby="page-title">
-        <div class="intro">
-          <p class="eyebrow">Accessible Web Component demo</p>
+    <a class="skip-link" href="#demo">Skip to demo</a>
+
+    <header class="site-header">
+      <div class="page-shell page-shell--header">
+        <nav class="site-nav" aria-label="Demo pages">
+          <a class="site-nav__brand" href="./">
+            A11y Password Strength Meter
+          </a>
+          <div class="site-nav__links">
+            <a href="./localized.html">Localized labels</a>
+            <a href="./status-icons.html" aria-current="page">Status icons</a>
+            <a href="./register-form.html">Register form</a>
+          </div>
+        </nav>
+
+        <div class="hero">
+          <p class="eyebrow">Icon status variant</p>
           <h1 id="page-title">Password strength meter with status icons</h1>
           <p>
-            This variant keeps requirement status icons in HTML and lets CSS
-            switch between needed and met states.
+            This variant keeps requirement status icons in authored HTML while
+            hidden status text updates for non-visual feedback.
           </p>
+          <nav class="hero-actions" aria-label="Project links">
+            <a href="https://github.com/vmitsaras/a11y-password-strength-meter">
+              GitHub repository
+            </a>
+            <a href="https://www.npmjs.com/package/a11y-password-strength-meter">
+              npm package
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="page-shell demo-section"
+        id="demo"
+        aria-labelledby="demo-title"
+      >
+        <div class="demo-section__copy">
+          <p class="eyebrow">Status icons</p>
+          <h2 id="demo-title">Try icon-backed requirement states</h2>
+          <p>
+            Type a sample password and confirm the decorative icons change
+            alongside hidden status text, visible strength text, and progress.
+          </p>
+          <ul class="demo-cues">
+            <li>Icons are decorative and hidden from assistive technologies.</li>
+            <li>Each requirement keeps text available for state changes.</li>
+            <li>The same local strength logic drives this variant.</li>
+          </ul>
         </div>
 
-        <form class="password-demo" novalidate>
-          <div class="field-group">
-            <label for="password-icons">Create password</label>
-            <input
-              id="password-icons"
-              name="password"
-              type="password"
-              autocomplete="new-password"
-              aria-describedby="password-icons-help password-icons-strength-feedback"
-            />
-            <p id="password-icons-help" class="helper-text">
-              Use at least 12 characters with uppercase and lowercase letters,
-              a number, and a symbol.
-            </p>
-          </div>
+        <div class="demo-panel">
+          <form class="password-demo" novalidate>
+            <div class="field-group">
+              <label for="password-icons">Create password</label>
+              <input
+                id="password-icons"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                aria-describedby="password-icons-help password-icons-strength-feedback"
+              />
+              <p id="password-icons-help" class="helper-text">
+                Use at least 12 characters with uppercase and lowercase letters,
+                a number, and a symbol.
+              </p>
+            </div>
 
-          <password-strength-meter
-            class="icon-status-demo"
-            for="password-icons"
-            feedback-id="password-icons-strength-feedback"
-          >
-            <p id="password-icons-strength-feedback">
-              Password strength: Not rated
-            </p>
-            <ul
-              class="a11y-password-strength-meter__requirements"
-              aria-label="Password requirements"
+            <div
+              class="icon-status-demo"
+              data-a11y-password-strength-meter
+              data-input-id="password-icons"
+              data-feedback-id="password-icons-strength-feedback"
             >
-              <li data-requirement="length" data-met="false">
-                <span
-                  class="a11y-password-strength-meter__requirement-status"
-                  aria-hidden="true"
-                >
-                  <svg
-                    data-status-icon="needed"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+              <p id="password-icons-strength-feedback">
+                Password strength: Not rated
+              </p>
+              <ul
+                class="a11y-password-strength-meter__requirements"
+                aria-label="Password requirements"
+              >
+                <li data-requirement="length" data-met="false">
+                  <span
+                    class="a11y-password-strength-meter__requirement-status"
+                    aria-hidden="true"
                   >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 8v5"></path>
-                    <path d="M12 16h.01"></path>
-                  </svg>
-                  <svg
-                    data-status-icon="met"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    <svg
+                      data-status-icon="needed"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 8v5"></path>
+                      <path d="M12 16h.01"></path>
+                    </svg>
+                    <svg
+                      data-status-icon="met"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="m8 12 3 3 5-6"></path>
+                    </svg>
+                  </span>
+                  <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    At least 12 characters
+                  </span>
+                </li>
+                <li data-requirement="uppercase" data-met="false">
+                  <span
+                    class="a11y-password-strength-meter__requirement-status"
+                    aria-hidden="true"
                   >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="m8 12 3 3 5-6"></path>
-                  </svg>
-                </span>
-                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
-                  Needed
-                </span>
-                <span class="a11y-password-strength-meter__requirement-text">
-                  At least 12 characters
-                </span>
-              </li>
-              <li data-requirement="uppercase" data-met="false">
-                <span
-                  class="a11y-password-strength-meter__requirement-status"
-                  aria-hidden="true"
-                >
-                  <svg
-                    data-status-icon="needed"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    <svg
+                      data-status-icon="needed"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 8v5"></path>
+                      <path d="M12 16h.01"></path>
+                    </svg>
+                    <svg
+                      data-status-icon="met"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="m8 12 3 3 5-6"></path>
+                    </svg>
+                  </span>
+                  <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes an uppercase letter
+                  </span>
+                </li>
+                <li data-requirement="lowercase" data-met="false">
+                  <span
+                    class="a11y-password-strength-meter__requirement-status"
+                    aria-hidden="true"
                   >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 8v5"></path>
-                    <path d="M12 16h.01"></path>
-                  </svg>
-                  <svg
-                    data-status-icon="met"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    <svg
+                      data-status-icon="needed"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 8v5"></path>
+                      <path d="M12 16h.01"></path>
+                    </svg>
+                    <svg
+                      data-status-icon="met"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="m8 12 3 3 5-6"></path>
+                    </svg>
+                  </span>
+                  <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes a lowercase letter
+                  </span>
+                </li>
+                <li data-requirement="number" data-met="false">
+                  <span
+                    class="a11y-password-strength-meter__requirement-status"
+                    aria-hidden="true"
                   >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="m8 12 3 3 5-6"></path>
-                  </svg>
-                </span>
-                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
-                  Needed
-                </span>
-                <span class="a11y-password-strength-meter__requirement-text">
-                  Includes an uppercase letter
-                </span>
-              </li>
-              <li data-requirement="lowercase" data-met="false">
-                <span
-                  class="a11y-password-strength-meter__requirement-status"
-                  aria-hidden="true"
-                >
-                  <svg
-                    data-status-icon="needed"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    <svg
+                      data-status-icon="needed"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 8v5"></path>
+                      <path d="M12 16h.01"></path>
+                    </svg>
+                    <svg
+                      data-status-icon="met"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="m8 12 3 3 5-6"></path>
+                    </svg>
+                  </span>
+                  <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes a number
+                  </span>
+                </li>
+                <li data-requirement="symbol" data-met="false">
+                  <span
+                    class="a11y-password-strength-meter__requirement-status"
+                    aria-hidden="true"
                   >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 8v5"></path>
-                    <path d="M12 16h.01"></path>
-                  </svg>
-                  <svg
-                    data-status-icon="met"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="m8 12 3 3 5-6"></path>
-                  </svg>
-                </span>
-                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
-                  Needed
-                </span>
-                <span class="a11y-password-strength-meter__requirement-text">
-                  Includes a lowercase letter
-                </span>
-              </li>
-              <li data-requirement="number" data-met="false">
-                <span
-                  class="a11y-password-strength-meter__requirement-status"
-                  aria-hidden="true"
-                >
-                  <svg
-                    data-status-icon="needed"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 8v5"></path>
-                    <path d="M12 16h.01"></path>
-                  </svg>
-                  <svg
-                    data-status-icon="met"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="m8 12 3 3 5-6"></path>
-                  </svg>
-                </span>
-                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
-                  Needed
-                </span>
-                <span class="a11y-password-strength-meter__requirement-text">
-                  Includes a number
-                </span>
-              </li>
-              <li data-requirement="symbol" data-met="false">
-                <span
-                  class="a11y-password-strength-meter__requirement-status"
-                  aria-hidden="true"
-                >
-                  <svg
-                    data-status-icon="needed"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 8v5"></path>
-                    <path d="M12 16h.01"></path>
-                  </svg>
-                  <svg
-                    data-status-icon="met"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="m8 12 3 3 5-6"></path>
-                  </svg>
-                </span>
-                <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
-                  Needed
-                </span>
-                <span class="a11y-password-strength-meter__requirement-text">
-                  Includes a symbol
-                </span>
-              </li>
-            </ul>
-          </password-strength-meter>
-        </form>
+                    <svg
+                      data-status-icon="needed"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 8v5"></path>
+                      <path d="M12 16h.01"></path>
+                    </svg>
+                    <svg
+                      data-status-icon="met"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="m8 12 3 3 5-6"></path>
+                    </svg>
+                  </span>
+                  <span class="a11y-password-strength-meter__visually-hidden" data-requirement-status-text>
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes a symbol
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </form>
+        </div>
       </section>
     </main>
 
-    <script type="module" src="src/main.ts"></script>
+    <footer class="demo-footer" data-demo-footer>
+      <div class="demo-footer__inner">
+        <div class="demo-footer__brand">
+          <p class="demo-footer__eyebrow">Accessibility plugin demo</p>
+
+          <p class="demo-footer__credit">
+            <span class="demo-footer__plugin">
+              A11y Password Strength Meter
+            </span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            Built by
+            <a class="demo-footer__link" href="https://github.com/vmitsaras">
+              Vasileios Mitsaras
+            </a>
+          </p>
+
+          <p class="demo-footer__meta">
+            <span>a11y-password-strength-meter</span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            <span>MIT License</span>
+          </p>
+        </div>
+
+        <nav class="demo-footer__nav" aria-label="Project links">
+          <ul class="demo-footer__links">
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://github.com/vmitsaras/a11y-password-strength-meter"
+              >
+                GitHub repository
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://www.npmjs.com/package/a11y-password-strength-meter"
+              >
+                npm package
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://vmitsaras.github.io/a11y-password-strength-meter/"
+              >
+                Documentation
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>

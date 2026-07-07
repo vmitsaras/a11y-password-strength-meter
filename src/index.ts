@@ -1,7 +1,6 @@
 import {
   getPasswordStrength,
   type PasswordRequirementConfig,
-  type PasswordRequirementId,
   type PasswordStrengthResult
 } from "./lib/password-strength";
 
@@ -17,7 +16,6 @@ export {
   type PasswordStrengthResult
 } from "./lib/password-strength";
 
-const COMPONENT_TAG_NAME = "password-strength-meter";
 const COMPONENT_NAME = "a11y-password-strength-meter";
 const DEFAULT_FEEDBACK_ID = "password-strength-feedback";
 const INVALID_INTEGER_FALLBACK = -1;
@@ -29,7 +27,7 @@ const DEFAULT_OPTIONS = Object.freeze({
 });
 
 const SELECTORS = Object.freeze({
-  root: COMPONENT_TAG_NAME,
+  root: "[data-a11y-password-strength-meter]",
   requirement: "[data-requirement]",
   requirementStatus:
     ".a11y-password-strength-meter__requirement-status, .strength-meter__requirement-status",
@@ -58,50 +56,15 @@ const ATTRIBUTES = Object.freeze({
   ariaDescribedBy: "aria-describedby",
   ariaLabel: "aria-label",
   ariaLive: "aria-live",
-  ariaValueText: "aria-valuetext",
+  ariaValueText: "aria-valuetext"
+});
+
+const DATA_ATTRIBUTES = Object.freeze({
   announce: "announce",
   feedbackId: "feedback-id",
-  for: "for",
+  inputId: "input-id",
   minLength: "min-length"
 });
-
-export const PASSWORD_STRENGTH_METER_EVENTS = Object.freeze({
-  init: `${COMPONENT_NAME}:init`,
-  change: `${COMPONENT_NAME}:change`,
-  destroy: `${COMPONENT_NAME}:destroy`
-});
-
-const STRUCTURAL_ATTRIBUTES = Object.freeze([
-  ATTRIBUTES.for,
-  ATTRIBUTES.feedbackId
-] as const);
-
-const LOCALIZED_ATTRIBUTES = Object.freeze([
-  "strength-label-not-rated",
-  "strength-label-too-weak",
-  "strength-label-weak",
-  "strength-label-fair",
-  "strength-label-strong",
-  "strength-label-very-strong",
-  "met-text",
-  "needed-text",
-  "strength-template",
-  "requirements-summary-template",
-  "live-template",
-  "progress-label",
-  "progress-value-template",
-  "requirements-label",
-  "input-unconfigured-message",
-  "input-missing-message"
-] as const);
-
-const OBSERVED_ATTRIBUTES = Object.freeze([
-  ATTRIBUTES.for,
-  ATTRIBUTES.feedbackId,
-  ATTRIBUTES.minLength,
-  ATTRIBUTES.announce,
-  ...LOCALIZED_ATTRIBUTES
-] as const);
 
 type StrengthLabelKey =
   | "notRated"
@@ -132,6 +95,17 @@ interface ResolvedPasswordStrengthMessages {
   requirements: Record<string, string>;
 }
 
+interface ResolvedPasswordStrengthMeterOptions {
+  announce: boolean;
+  feedbackId: string;
+  inputId: string;
+  messages?: PasswordStrengthMessages;
+  minLength?: number;
+}
+
+type PartialResolvedPasswordStrengthMeterOptions =
+  Partial<ResolvedPasswordStrengthMeterOptions>;
+
 export interface PasswordStrengthMessages {
   strengthLabels?: Partial<Record<StrengthLabelKey, string>>;
   requirementStatus?: Partial<Record<RequirementStatusKey, string>>;
@@ -150,7 +124,8 @@ export interface PasswordStrengthMeterOptions {
 }
 
 export interface PasswordStrengthMeterInstance {
-  readonly element: PasswordStrengthMeterElement;
+  readonly element: HTMLElement;
+  readonly root: HTMLElement;
   destroy(): void;
   update(options?: PasswordStrengthMeterUpdateOptions): void;
 }
@@ -161,7 +136,7 @@ export interface PasswordStrengthMeterUpdateOptions {
 }
 
 export interface PasswordStrengthMeterLifecycleDetail {
-  instance: PasswordStrengthMeterElement;
+  instance: A11yPasswordStrengthMeter;
 }
 
 export interface PasswordStrengthMeterChangeDetail
@@ -205,25 +180,27 @@ const DEFAULT_MESSAGES: ResolvedPasswordStrengthMessages = Object.freeze({
   requirements: Object.freeze({})
 });
 
+export const PASSWORD_STRENGTH_METER_EVENTS = Object.freeze({
+  init: `${COMPONENT_NAME}:init`,
+  change: `${COMPONENT_NAME}:change`,
+  destroy: `${COMPONENT_NAME}:destroy`
+});
+
 const authoredRequirementText = new WeakMap<HTMLElement, string>();
 
-export class PasswordStrengthMeterElement
-  extends HTMLElement
+export class A11yPasswordStrengthMeter
   implements PasswordStrengthMeterInstance
 {
-  static readonly observedAttributes = [...OBSERVED_ATTRIBUTES];
-
   private static readonly instances = new WeakMap<
-    PasswordStrengthMeterElement,
-    PasswordStrengthMeterElement
+    HTMLElement,
+    A11yPasswordStrengthMeter
   >();
 
-  static getInstance(
-    root: PasswordStrengthMeterElement
-  ): PasswordStrengthMeterElement | null {
-    return PasswordStrengthMeterElement.instances.get(root) ?? null;
+  static getInstance(root: HTMLElement): A11yPasswordStrengthMeter | null {
+    return A11yPasswordStrengthMeter.instances.get(root) ?? null;
   }
 
+  readonly root!: HTMLElement;
   private input: PasswordInputElement | null = null;
   private meter: HTMLElement | null = null;
   private label: HTMLElement | null = null;
@@ -231,19 +208,38 @@ export class PasswordStrengthMeterElement
   private progress: HTMLProgressElement | null = null;
   private requirementsList: HTMLElement | null = null;
   private liveRegion: HTMLElement | null = null;
+  private options: ResolvedPasswordStrengthMeterOptions = {
+    ...DEFAULT_OPTIONS
+  };
   private lastAnnouncedLabel = "";
   private customMessages: PasswordStrengthMessages = {};
   private addedFeedbackDescriptionId: string | null = null;
   private initialized = false;
-  private readonly boundHandleInput: EventListener;
+  private readonly boundHandleInput!: EventListener;
 
-  constructor() {
-    super();
+  constructor(root: HTMLElement, options: PasswordStrengthMeterOptions = {}) {
+    if (!isHTMLElement(root)) {
+      throw new TypeError(
+        "A11yPasswordStrengthMeter expects an HTMLElement root."
+      );
+    }
+
+    const existingInstance = A11yPasswordStrengthMeter.instances.get(root);
+
+    if (existingInstance) {
+      existingInstance.configure(options);
+      return existingInstance;
+    }
+
+    this.root = root;
     this.boundHandleInput = this.handleInput.bind(this);
+    this.configure(options);
+    A11yPasswordStrengthMeter.instances.set(root, this);
+    this.initialize();
   }
 
-  get element(): PasswordStrengthMeterElement {
-    return this;
+  get element(): HTMLElement {
+    return this.root;
   }
 
   set messages(value: PasswordStrengthMessages) {
@@ -266,62 +262,21 @@ export class PasswordStrengthMeterElement
     return this.customMessages;
   }
 
-  connectedCallback(): void {
-    this.initialize();
-  }
-
-  disconnectedCallback(): void {
-    this.teardown({ dispatchEvent: false });
-  }
-
-  attributeChangedCallback(
-    name: string,
-    oldValue: string | null,
-    newValue: string | null
-  ): void {
-    if (!this.initialized || oldValue === newValue) {
-      return;
-    }
-
-    if (isStructuralAttribute(name)) {
-      this.disconnectInput();
-      this.render();
-      this.connectInput();
-      this.update({ announce: false, dispatchChange: false });
-      return;
-    }
-
-    this.refreshMessages();
-
-    if (this.input) {
-      this.update({ announce: false, dispatchChange: false });
-    } else {
-      this.showUnavailableState(this.getUnavailableMessage());
-    }
-  }
-
   configure(options: PasswordStrengthMeterOptions = {}): void {
-    const normalized = normalizeOptions(options);
+    this.options = resolveOptions(this.root, options);
 
-    if (normalized.inputId) {
-      this.setAttribute(ATTRIBUTES.for, normalized.inputId);
+    if (this.options.messages) {
+      this.messages = this.options.messages;
     }
 
-    if (normalized.feedbackId) {
-      this.setAttribute(ATTRIBUTES.feedbackId, normalized.feedbackId);
+    if (!this.initialized) {
+      return;
     }
 
-    if (normalized.minLength !== undefined) {
-      this.setAttribute(ATTRIBUTES.minLength, String(normalized.minLength));
-    }
-
-    if (normalized.announce !== undefined) {
-      this.setAttribute(ATTRIBUTES.announce, String(normalized.announce));
-    }
-
-    if (normalized.messages) {
-      this.messages = normalized.messages;
-    }
+    this.disconnectInput();
+    this.render();
+    this.connectInput();
+    this.update({ announce: false, dispatchChange: false });
   }
 
   update({
@@ -389,15 +344,12 @@ export class PasswordStrengthMeterElement
   }
 
   private initialize(): void {
-    const existingInstance = PasswordStrengthMeterElement.instances.get(this);
-
-    if (existingInstance) {
+    if (this.initialized) {
       return;
     }
 
-    PasswordStrengthMeterElement.instances.set(this, this);
     this.initialized = true;
-    this.classList.add(CLASSES.initialized);
+    this.root.classList.add(CLASSES.initialized);
     this.render();
     this.connectInput();
     this.update({ announce: false, dispatchChange: false });
@@ -409,8 +361,8 @@ export class PasswordStrengthMeterElement
 
     this.disconnectInput();
     this.initialized = false;
-    this.classList.remove(CLASSES.initialized);
-    PasswordStrengthMeterElement.instances.delete(this);
+    this.root.classList.remove(CLASSES.initialized);
+    A11yPasswordStrengthMeter.instances.delete(this.root);
 
     if (dispatchEvent && wasInitialized) {
       this.dispatchLifecycleEvent(PASSWORD_STRENGTH_METER_EVENTS.destroy);
@@ -418,38 +370,19 @@ export class PasswordStrengthMeterElement
   }
 
   private get feedbackId(): string {
-    return toSafeString(
-      this.getAttribute(ATTRIBUTES.feedbackId) ?? this.dataset.feedbackId,
-      DEFAULT_OPTIONS.feedbackId
-    );
+    return this.options.feedbackId;
   }
 
   private get inputId(): string {
-    return toSafeString(
-      this.getAttribute(ATTRIBUTES.for) ??
-        this.dataset.inputId ??
-        this.dataset.for,
-      DEFAULT_OPTIONS.inputId
-    );
+    return this.options.inputId;
   }
 
   private get shouldAnnounce(): boolean {
-    return toSafeBoolean(
-      this.getAttribute(ATTRIBUTES.announce) ?? this.dataset.announce,
-      DEFAULT_OPTIONS.announce
-    );
+    return this.options.announce;
   }
 
   private get minLength(): number | undefined {
-    const value =
-      this.getAttribute(ATTRIBUTES.minLength) ?? this.dataset.minLength;
-
-    if (value === null || value === undefined || value === "") {
-      return undefined;
-    }
-
-    const parsed = toSafeInteger(value, INVALID_INTEGER_FALLBACK, { min: 1 });
-    return parsed > 0 ? parsed : undefined;
+    return this.options.minLength;
   }
 
   private get resolvedMessages(): ResolvedPasswordStrengthMessages {
@@ -457,13 +390,12 @@ export class PasswordStrengthMeterElement
   }
 
   private render(): void {
-    const authoredLabel = findElementById(this, this.feedbackId);
+    const authoredLabel = findElementById(this.root, this.feedbackId);
     const authoredRequirementsList =
-      this.querySelector<HTMLElement>(SELECTORS.requirements);
+      this.root.querySelector<HTMLElement>(SELECTORS.requirements);
 
     this.meter = document.createElement("div");
     this.meter.className = CLASSES.root;
-    this.meter.dataset.a11yPasswordStrengthMeter = "";
     this.meter.dataset.strength = "neutral";
 
     const summary = document.createElement("div");
@@ -521,7 +453,7 @@ export class PasswordStrengthMeterElement
     }
 
     this.meter.append(this.liveRegion);
-    this.replaceChildren(this.meter);
+    this.root.replaceChildren(this.meter);
   }
 
   private connectInput(): void {
@@ -721,7 +653,7 @@ export class PasswordStrengthMeterElement
   }
 
   private getUnavailableMessage(): string {
-    if (!this.getAttribute(ATTRIBUTES.for)) {
+    if (!this.inputId) {
       return this.resolvedMessages.errors.inputUnconfigured;
     }
 
@@ -755,7 +687,7 @@ export class PasswordStrengthMeterElement
       "instance"
     > = {}
   ): void {
-    this.dispatchEvent(
+    this.root.dispatchEvent(
       new CustomEvent(type, {
         bubbles: true,
         detail: {
@@ -767,71 +699,80 @@ export class PasswordStrengthMeterElement
   }
 }
 
-export function definePasswordStrengthMeter(
-  tagName = COMPONENT_TAG_NAME
-): typeof PasswordStrengthMeterElement {
-  if (!globalThis.customElements) {
-    return PasswordStrengthMeterElement;
-  }
-
-  if (!globalThis.customElements.get(tagName)) {
-    globalThis.customElements.define(tagName, PasswordStrengthMeterElement);
-  }
-
-  return PasswordStrengthMeterElement;
-}
-
 export function createPasswordStrengthMeter(
-  root: PasswordStrengthMeterElement,
+  root: HTMLElement,
   options: PasswordStrengthMeterOptions = {}
 ): PasswordStrengthMeterInstance {
-  if (!(root instanceof PasswordStrengthMeterElement)) {
+  if (!isHTMLElement(root)) {
     throw new TypeError(
-      "createPasswordStrengthMeter() expects a <password-strength-meter> element."
+      "createPasswordStrengthMeter() expects an HTMLElement root."
     );
   }
 
-  const existingInstance = PasswordStrengthMeterElement.getInstance(root);
-
-  if (existingInstance) {
-    existingInstance.configure(options);
-    return existingInstance;
-  }
-
-  root.configure(options);
-
-  if (root.isConnected) {
-    root.connectedCallback();
-  }
-
-  return root;
+  return new A11yPasswordStrengthMeter(root, options);
 }
 
 export function initPasswordStrengthMeters(
   options: PasswordStrengthMeterOptions = {}
 ): PasswordStrengthMeterInstance[] {
-  definePasswordStrengthMeter();
-
   if (!globalThis.document) {
     return [];
   }
 
   return Array.from(globalThis.document.querySelectorAll(SELECTORS.root))
-    .filter(
-      (root): root is PasswordStrengthMeterElement =>
-        root instanceof PasswordStrengthMeterElement
-    )
+    .filter(isHTMLElement)
     .map((root) => createPasswordStrengthMeter(root, options));
+}
+
+function resolveOptions(
+  root: HTMLElement,
+  options: PasswordStrengthMeterOptions
+): ResolvedPasswordStrengthMeterOptions {
+  const datasetOptions = getDatasetOptions(root);
+  const normalizedOptions = normalizeOptions(options);
+
+  return {
+    announce:
+      normalizedOptions.announce ??
+      datasetOptions.announce ??
+      DEFAULT_OPTIONS.announce,
+    feedbackId:
+      normalizedOptions.feedbackId ??
+      datasetOptions.feedbackId ??
+      DEFAULT_OPTIONS.feedbackId,
+    inputId:
+      normalizedOptions.inputId ??
+      datasetOptions.inputId ??
+      DEFAULT_OPTIONS.inputId,
+    messages: normalizedOptions.messages,
+    minLength: normalizedOptions.minLength ?? datasetOptions.minLength
+  };
+}
+
+function getDatasetOptions(
+  root: HTMLElement
+): PartialResolvedPasswordStrengthMeterOptions {
+  return {
+    announce: toOptionalSafeBoolean(
+      getDataAttributeValue(root, DATA_ATTRIBUTES.announce),
+      DEFAULT_OPTIONS.announce
+    ),
+    feedbackId: toOptionalSafeString(
+      getDataAttributeValue(root, DATA_ATTRIBUTES.feedbackId)
+    ),
+    inputId: toOptionalSafeString(
+      getDataAttributeValue(root, DATA_ATTRIBUTES.inputId)
+    ),
+    minLength: toOptionalSafeInteger(
+      getDataAttributeValue(root, DATA_ATTRIBUTES.minLength),
+      { min: 1 }
+    )
+  };
 }
 
 function normalizeOptions(
   options: PasswordStrengthMeterOptions
-): PasswordStrengthMeterOptions {
-  const minLength =
-    options.minLength === undefined
-      ? undefined
-      : toSafeInteger(options.minLength, INVALID_INTEGER_FALLBACK, { min: 1 });
-
+): PartialResolvedPasswordStrengthMeterOptions {
   return {
     announce:
       options.announce === undefined
@@ -846,7 +787,10 @@ function normalizeOptions(
         ? undefined
         : toSafeString(options.inputId, DEFAULT_OPTIONS.inputId),
     messages: options.messages,
-    minLength: minLength && minLength > 0 ? minLength : undefined
+    minLength:
+      options.minLength === undefined
+        ? undefined
+        : toOptionalSafeInteger(options.minLength, { min: 1 })
   };
 }
 
@@ -878,11 +822,11 @@ function getRequirementMinLength(item: HTMLElement): number | undefined {
     return undefined;
   }
 
-  const parsed = toSafeInteger(item.dataset.length, INVALID_INTEGER_FALLBACK, {
+  const parsed = toOptionalSafeInteger(item.dataset.length, {
     min: 1
   });
 
-  return parsed > 0 ? parsed : undefined;
+  return parsed;
 }
 
 function getVisibleRequirementText(item: HTMLElement): string {
@@ -924,50 +868,48 @@ function hasOnlyTextNodes(element: HTMLElement): boolean {
 }
 
 function resolveMessages(
-  element: PasswordStrengthMeterElement
+  instance: A11yPasswordStrengthMeter
 ): ResolvedPasswordStrengthMessages {
   return mergeRecords(
     DEFAULT_MESSAGES,
-    getAttributeMessages(element),
-    element.messages
+    getDataMessages(instance.root),
+    instance.messages
   ) as unknown as ResolvedPasswordStrengthMessages;
 }
 
-function getAttributeMessages(
-  element: PasswordStrengthMeterElement
-): PasswordStrengthMessages {
+function getDataMessages(root: HTMLElement): PasswordStrengthMessages {
   return {
     strengthLabels: {
-      notRated: getAttributeValue(element, "strength-label-not-rated"),
-      tooWeak: getAttributeValue(element, "strength-label-too-weak"),
-      weak: getAttributeValue(element, "strength-label-weak"),
-      fair: getAttributeValue(element, "strength-label-fair"),
-      strong: getAttributeValue(element, "strength-label-strong"),
-      veryStrong: getAttributeValue(element, "strength-label-very-strong")
+      notRated: getDataAttributeValue(root, "strength-label-not-rated"),
+      tooWeak: getDataAttributeValue(root, "strength-label-too-weak"),
+      weak: getDataAttributeValue(root, "strength-label-weak"),
+      fair: getDataAttributeValue(root, "strength-label-fair"),
+      strong: getDataAttributeValue(root, "strength-label-strong"),
+      veryStrong: getDataAttributeValue(root, "strength-label-very-strong")
     },
     requirementStatus: {
-      met: getAttributeValue(element, "met-text"),
-      needed: getAttributeValue(element, "needed-text")
+      met: getDataAttributeValue(root, "met-text"),
+      needed: getDataAttributeValue(root, "needed-text")
     },
     templates: {
-      strength: getAttributeValue(element, "strength-template"),
-      requirementsSummary: getAttributeValue(
-        element,
+      strength: getDataAttributeValue(root, "strength-template"),
+      requirementsSummary: getDataAttributeValue(
+        root,
         "requirements-summary-template"
       ),
-      live: getAttributeValue(element, "live-template"),
-      progressValue: getAttributeValue(element, "progress-value-template")
+      live: getDataAttributeValue(root, "live-template"),
+      progressValue: getDataAttributeValue(root, "progress-value-template")
     },
     aria: {
-      progressLabel: getAttributeValue(element, "progress-label"),
-      requirementsLabel: getAttributeValue(element, "requirements-label")
+      progressLabel: getDataAttributeValue(root, "progress-label"),
+      requirementsLabel: getDataAttributeValue(root, "requirements-label")
     },
     errors: {
-      inputUnconfigured: getAttributeValue(
-        element,
+      inputUnconfigured: getDataAttributeValue(
+        root,
         "input-unconfigured-message"
       ),
-      inputMissing: getAttributeValue(element, "input-missing-message")
+      inputMissing: getDataAttributeValue(root, "input-missing-message")
     }
   };
 }
@@ -1018,11 +960,11 @@ function toCamelCase(value: string): StrengthLabelKey {
   ) as StrengthLabelKey;
 }
 
-function getAttributeValue(
+function getDataAttributeValue(
   element: HTMLElement,
   attributeName: string
 ): string | undefined {
-  const value = element.getAttribute(attributeName);
+  const value = element.getAttribute(`data-${attributeName}`);
   return value === null ? undefined : value;
 }
 
@@ -1030,17 +972,29 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return Object.prototype.toString.call(value) === "[object Object]";
 }
 
-function isStructuralAttribute(
-  value: string
-): value is (typeof STRUCTURAL_ATTRIBUTES)[number] {
-  return (STRUCTURAL_ATTRIBUTES as readonly string[]).includes(value);
+function isHTMLElement(value: unknown): value is HTMLElement {
+  return (
+    typeof globalThis.HTMLElement === "function" &&
+    value instanceof globalThis.HTMLElement
+  );
 }
 
 function isPasswordInputElement(
   element: HTMLElement | null
 ): element is PasswordInputElement {
   const candidate = element as (HTMLElement & { value?: unknown }) | null;
-  return element instanceof HTMLElement && typeof candidate?.value === "string";
+  return isHTMLElement(element) && typeof candidate?.value === "string";
+}
+
+function toOptionalSafeBoolean(
+  value: boolean | string | null | undefined,
+  fallback: boolean
+): boolean | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+
+  return toSafeBoolean(value, fallback);
 }
 
 function toSafeBoolean(
@@ -1050,6 +1004,18 @@ function toSafeBoolean(
   if (value === true || value === "true") return true;
   if (value === false || value === "false") return false;
   return fallback;
+}
+
+function toOptionalSafeInteger(
+  value: number | string | null | undefined,
+  options: { min?: number; max?: number } = {}
+): number | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+
+  const parsed = toSafeInteger(value, INVALID_INTEGER_FALLBACK, options);
+  return parsed === INVALID_INTEGER_FALLBACK ? undefined : parsed;
 }
 
 function toSafeInteger(
@@ -1065,6 +1031,17 @@ function toSafeInteger(
   if (options.max !== undefined && parsed > options.max) return fallback;
 
   return parsed;
+}
+
+function toOptionalSafeString(
+  value: string | null | undefined
+): string | undefined {
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+
+  const normalized = value.trim();
+  return normalized.length > 0 ? normalized : undefined;
 }
 
 function toSafeString(

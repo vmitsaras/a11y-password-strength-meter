@@ -3,8 +3,7 @@ import { describe, expect, test, vi } from "vitest";
 import { getPasswordStrength } from "../src/lib/password-strength";
 
 type RuntimeApi = typeof import("../src/index");
-type PasswordStrengthMeterConstructor =
-  RuntimeApi["PasswordStrengthMeterElement"];
+type PasswordStrengthMeterConstructor = RuntimeApi["A11yPasswordStrengthMeter"];
 type RuntimeMeter = InstanceType<PasswordStrengthMeterConstructor>;
 
 const TEXT_NODE = 3;
@@ -125,7 +124,6 @@ class FakeElement {
 
   setAttribute(name: string, value: string): void {
     const nextValue = String(value);
-    const oldValue = this.getAttribute(name);
 
     this.attributes.set(name, nextValue);
 
@@ -135,22 +133,6 @@ class FakeElement {
       this.className = nextValue;
     } else if (name.startsWith("data-")) {
       this.dataset[toDatasetKey(name)] = nextValue;
-    }
-
-    const maybeCustomElement = this as FakeElement & {
-      attributeChangedCallback?: (
-        attributeName: string,
-        previousValue: string | null,
-        nextAttributeValue: string
-      ) => void;
-      constructor: { observedAttributes?: string[] };
-    };
-
-    if (
-      maybeCustomElement.constructor.observedAttributes?.includes(name) &&
-      typeof maybeCustomElement.attributeChangedCallback === "function"
-    ) {
-      maybeCustomElement.attributeChangedCallback(name, oldValue, nextValue);
     }
   }
 
@@ -219,7 +201,7 @@ class FakeElement {
 }
 
 class FakeHTMLElement extends FakeElement {
-  constructor(tagName = "password-strength-meter") {
+  constructor(tagName = "div") {
     super(tagName);
   }
 }
@@ -241,18 +223,6 @@ class FakeDocument {
 
   querySelectorAll(selector: string): FakeHTMLElement[] {
     return this.body.querySelectorAll(selector) as FakeHTMLElement[];
-  }
-}
-
-class FakeCustomElementsRegistry {
-  registry = new Map<string, CustomElementConstructor>();
-
-  define(name: string, constructor: CustomElementConstructor): void {
-    this.registry.set(name, constructor);
-  }
-
-  get(name: string): CustomElementConstructor | undefined {
-    return this.registry.get(name);
   }
 }
 
@@ -361,48 +331,39 @@ describe("getPasswordStrength", () => {
 });
 
 describe("password strength meter package API", () => {
-  test("does not register the custom element on import", async () => {
-    const api = await loadApi();
+  test("does not initialize on import or require DOM globals", async () => {
+    installNoDom();
+    vi.resetModules();
+    const api = await import("../src/index");
 
-    expect(customElements.get("password-strength-meter")).toBeUndefined();
+    expect(api.A11yPasswordStrengthMeter).toBeTypeOf("function");
     expect(api.createPasswordStrengthMeter).toBeTypeOf("function");
-    expect(api.initPasswordStrengthMeters).toBeTypeOf("function");
+    expect(api.initPasswordStrengthMeters()).toEqual([]);
     expect(api.getPasswordStrength("CorrectHorse7!").score).toBe(5);
   });
 
-  test("defines the custom element explicitly", async () => {
-    const api = await loadApi();
+  test("initializes valid data-root markup and connects feedback to the input", async () => {
+    const { input, root } = await setupMeter();
 
-    api.definePasswordStrengthMeter();
-
-    expect(customElements.get("password-strength-meter")).toBe(
-      api.PasswordStrengthMeterElement
-    );
-  });
-
-  test("initializes valid markup and connects feedback to the input", async () => {
-    const { input, meter } = await setupMeter();
-
-    expect(meter.classList.contains("is-initialized")).toBe(true);
+    expect(root.classList.contains("is-initialized")).toBe(true);
     expect(input.getAttribute("aria-describedby")).toBe(
       "password-help password-strength-feedback"
     );
-    expect(requiredElement(meter, ".a11y-password-strength-meter__label").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__label").textContent).toBe(
       "Password strength: Not rated"
     );
   });
 
   test("reuses the existing instance on duplicate creation", async () => {
-    const { api, meter } = await setupMeter();
+    const { api, instance, root } = await setupMeter();
 
-    const first = api.createPasswordStrengthMeter(meter);
-    const second = api.createPasswordStrengthMeter(meter);
+    const second = api.createPasswordStrengthMeter(asHTMLElement(root));
 
-    expect(second).toBe(first);
+    expect(second).toBe(instance);
   });
 
   test("updates text-only requirement status content", async () => {
-    const { input, meter, items } = await setupMeter();
+    const { input, root, items } = await setupMeter();
 
     input.value = "CorrectHorse7!";
     input.dispatchEvent(new FakeEvent("input"));
@@ -414,7 +375,7 @@ describe("password strength meter package API", () => {
         ".a11y-password-strength-meter__requirement-status"
       ).textContent
     ).toBe("Met");
-    expect(requiredElement(meter, ".a11y-password-strength-meter__count").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__count").textContent).toBe(
       "5 of 5 requirements met"
     );
   });
@@ -439,45 +400,45 @@ describe("password strength meter package API", () => {
     expect(items[0]?.dataset.met).toBe("true");
   });
 
-  test("localized attributes update visible strength and progress text", async () => {
-    const { input, meter } = await setupMeter({
+  test("data attributes update visible strength and progress text", async () => {
+    const { input, root } = await setupMeter({
       attributes: {
-        "strength-label-very-strong": "Excellent",
-        "strength-template": "Strength level: {label}",
-        "progress-value-template": "{label} ({score}/{max})",
-        "requirements-summary-template": "{met}/{total} complete"
+        "data-strength-label-very-strong": "Excellent",
+        "data-strength-template": "Strength level: {label}",
+        "data-progress-value-template": "{label} ({score}/{max})",
+        "data-requirements-summary-template": "{met}/{total} complete"
       }
     });
 
     input.value = "CorrectHorse7!";
     input.dispatchEvent(new FakeEvent("input"));
 
-    expect(requiredElement(meter, ".a11y-password-strength-meter__label").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__label").textContent).toBe(
       "Strength level: Excellent"
     );
-    expect(requiredElement(meter, ".a11y-password-strength-meter__count").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__count").textContent).toBe(
       "5/5 complete"
     );
     expect(
-      requiredElement(meter, ".a11y-password-strength-meter__progress").getAttribute(
+      requiredElement(root, ".a11y-password-strength-meter__progress").getAttribute(
         "aria-valuetext"
       )
     ).toBe("Excellent (5/5)");
   });
 
-  test("messages property overrides localized attributes", async () => {
-    const { input, meter, items } = await setupMeter({
+  test("messages property overrides data-localized attributes", async () => {
+    const { input, instance, root, items } = await setupMeter({
       richStatus: true,
       attributes: {
-        "strength-label-very-strong": "Attribute label",
-        "met-text": "Attribute met"
+        "data-strength-label-very-strong": "Attribute label",
+        "data-met-text": "Attribute met"
       }
     });
 
     input.value = "CorrectHorse7!";
     input.dispatchEvent(new FakeEvent("input"));
 
-    meter.messages = {
+    instance.messages = {
       strengthLabels: {
         veryStrong: "Message label"
       },
@@ -492,11 +453,11 @@ describe("password strength meter package API", () => {
       }
     };
 
-    expect(requiredElement(meter, ".a11y-password-strength-meter__label").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__label").textContent).toBe(
       "JS strength: Message label"
     );
     expect(
-      requiredElement(meter, ".a11y-password-strength-meter__progress").getAttribute(
+      requiredElement(root, ".a11y-password-strength-meter__progress").getAttribute(
         "aria-label"
       )
     ).toBe("JS progress label");
@@ -505,8 +466,56 @@ describe("password strength meter package API", () => {
     ).toBe("Message met");
   });
 
+  test("JavaScript options override dataset options", async () => {
+    const { input, root } = await setupMeter({
+      attributes: {
+        "data-input-id": "wrong-password",
+        "data-min-length": "16"
+      },
+      options: {
+        inputId: "password",
+        minLength: 8
+      }
+    });
+
+    input.value = "Abcdef1!";
+    input.dispatchEvent(new FakeEvent("input"));
+
+    expect(input.getAttribute("aria-describedby")).toBe(
+      "password-help password-strength-feedback"
+    );
+    expect(requiredElement(root, ".a11y-password-strength-meter__count").textContent).toBe(
+      "5 of 5 requirements met"
+    );
+  });
+
+  test("dataset options parse safely", async () => {
+    const { input, root } = await setupMeter({
+      attributes: {
+        "data-announce": "false",
+        "data-feedback-id": "",
+        "data-min-length": "-1"
+      }
+    });
+    const liveRegion = requiredElement(
+      root,
+      ".a11y-password-strength-meter__visually-hidden"
+    );
+
+    input.value = "abc";
+    input.dispatchEvent(new FakeEvent("input"));
+
+    expect(input.getAttribute("aria-describedby")).toBe(
+      "password-help password-strength-feedback"
+    );
+    expect(requiredElement(root, ".a11y-password-strength-meter__count").textContent).toBe(
+      "1 of 5 requirements met"
+    );
+    expect(liveRegion.textContent).toBe("");
+  });
+
   test("authored requirement labels drive scoring unless overridden", async () => {
-    const { input, meter, items } = await setupMeter({
+    const { input, root, items } = await setupMeter({
       requirements: [
         ["length", "Use a longer phrase"],
         ["number", "Add one digit"]
@@ -516,10 +525,10 @@ describe("password strength meter package API", () => {
     input.value = "abcdefghijkl";
     input.dispatchEvent(new FakeEvent("input"));
 
-    expect(requiredElement(meter, ".a11y-password-strength-meter__progress").max).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__progress").max).toBe(
       2
     );
-    expect(requiredElement(meter, ".a11y-password-strength-meter__count").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__count").textContent).toBe(
       "1 of 2 requirements met"
     );
     expect(
@@ -531,9 +540,9 @@ describe("password strength meter package API", () => {
   });
 
   test("announces only when the strength label changes", async () => {
-    const { input, meter } = await setupMeter();
+    const { input, root } = await setupMeter();
     const liveRegion = requiredElement(
-      meter,
+      root,
       ".a11y-password-strength-meter__visually-hidden"
     );
 
@@ -553,10 +562,8 @@ describe("password strength meter package API", () => {
 
   test("dispatches bubbling lifecycle events without password values", async () => {
     const api = await loadApi();
-    api.definePasswordStrengthMeter();
-
     const input = createInput("password");
-    const meter = createMeter(api.PasswordStrengthMeterElement, {
+    const root = createRoot({
       inputId: "password"
     });
     const events: FakeEvent[] = [];
@@ -571,8 +578,8 @@ describe("password strength meter package API", () => {
       }
     );
 
-    getFakeDocument().body.append(input, meter);
-    meter.connectedCallback();
+    getFakeDocument().body.append(input, root);
+    api.createPasswordStrengthMeter(asHTMLElement(root));
     input.value = "DoNotExposeThisPassword1!";
     input.dispatchEvent(new FakeEvent("input"));
 
@@ -587,7 +594,7 @@ describe("password strength meter package API", () => {
       label: string;
     };
 
-    expect(changeDetail.instance).toBe(meter);
+    expect(changeDetail.instance.element).toBe(root);
     expect(changeDetail.result.score).toBeGreaterThan(0);
     expect(JSON.stringify(changeDetail.result)).not.toContain(
       "DoNotExposeThisPassword1!"
@@ -596,62 +603,61 @@ describe("password strength meter package API", () => {
 
   test("missing input renders an unavailable state without throwing", async () => {
     const api = await loadApi();
-    api.definePasswordStrengthMeter();
-    const meter = createMeter(api.PasswordStrengthMeterElement, {
+    const root = createRoot({
       inputId: "missing-password",
       requirements: [["length", "At least 12 characters"]]
     });
 
-    getFakeDocument().body.append(meter);
+    getFakeDocument().body.append(root);
 
-    expect(() => meter.connectedCallback()).not.toThrow();
-    expect(requiredElement(meter, ".a11y-password-strength-meter__label").textContent).toBe(
+    expect(() => api.createPasswordStrengthMeter(asHTMLElement(root))).not.toThrow();
+    expect(requiredElement(root, ".a11y-password-strength-meter__label").textContent).toBe(
       "Password input is unavailable."
     );
-    expect(requiredElement(meter, ".a11y-password-strength-meter__count").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__count").textContent).toBe(
       "0 of 1 requirements met"
     );
     expect(
       requiredElement(
-        requiredElement(meter, "[data-requirement]"),
+        requiredElement(root, "[data-requirement]"),
         ".a11y-password-strength-meter__requirement-status"
       ).textContent
     ).toBe("Needed");
   });
 
-  test("destroy removes listeners and component-added state", async () => {
-    const { input, meter } = await setupMeter();
+  test("destroy removes listeners and plugin-added state", async () => {
+    const { input, root, instance } = await setupMeter();
 
-    meter.destroy();
+    instance.destroy();
     input.value = "CorrectHorse7!";
     input.dispatchEvent(new FakeEvent("input"));
 
-    expect(meter.classList.contains("is-initialized")).toBe(false);
+    expect(root.classList.contains("is-initialized")).toBe(false);
     expect(input.getAttribute("aria-describedby")).toBe("password-help");
-    expect(requiredElement(meter, ".a11y-password-strength-meter__label").textContent).toBe(
+    expect(requiredElement(root, ".a11y-password-strength-meter__label").textContent).toBe(
       "Password strength: Not rated"
     );
-    expect(() => meter.destroy()).not.toThrow();
+    expect(() => instance.destroy()).not.toThrow();
   });
 
-  test("initPasswordStrengthMeters initializes all matching elements", async () => {
+  test("initPasswordStrengthMeters initializes all matching data roots", async () => {
     const api = await loadApi();
     const firstInput = createInput("first-password");
     const secondInput = createInput("second-password");
-    const firstMeter = createMeter(api.PasswordStrengthMeterElement, {
+    const firstRoot = createRoot({
       inputId: "first-password"
     });
-    const secondMeter = createMeter(api.PasswordStrengthMeterElement, {
+    const secondRoot = createRoot({
       inputId: "second-password"
     });
 
-    getFakeDocument().body.append(firstInput, secondInput, firstMeter, secondMeter);
+    getFakeDocument().body.append(firstInput, secondInput, firstRoot, secondRoot);
 
     const instances = api.initPasswordStrengthMeters();
 
     expect(instances).toHaveLength(2);
-    expect(firstMeter.classList.contains("is-initialized")).toBe(true);
-    expect(secondMeter.classList.contains("is-initialized")).toBe(true);
+    expect(firstRoot.classList.contains("is-initialized")).toBe(true);
+    expect(secondRoot.classList.contains("is-initialized")).toBe(true);
   });
 });
 
@@ -664,6 +670,7 @@ async function loadApi(): Promise<RuntimeApi> {
 async function setupMeter({
   richStatus = false,
   attributes = {},
+  options = {},
   requirements = [
     ["length", "At least 12 characters"],
     ["uppercase", "Includes an uppercase letter"],
@@ -674,32 +681,36 @@ async function setupMeter({
 }: {
   richStatus?: boolean;
   attributes?: Record<string, string>;
+  options?: Parameters<RuntimeApi["createPasswordStrengthMeter"]>[1];
   requirements?: string[][];
 } = {}): Promise<{
   api: RuntimeApi;
   input: FakeHTMLElement;
-  meter: RuntimeMeter;
+  instance: RuntimeMeter;
+  root: FakeHTMLElement;
   items: FakeElement[];
 }> {
   const api = await loadApi();
-  api.definePasswordStrengthMeter();
-
   const input = createInput("password");
-  const meter = createMeter(api.PasswordStrengthMeterElement, {
+  const root = createRoot({
     attributes,
     inputId: "password",
     requirements,
     richStatus
   });
 
-  getFakeDocument().body.append(input, meter);
-  meter.connectedCallback();
+  getFakeDocument().body.append(input, root);
+  const instance = api.createPasswordStrengthMeter(
+    asHTMLElement(root),
+    options
+  ) as RuntimeMeter;
 
   return {
     api,
     input,
-    meter,
-    items: meter.querySelectorAll("[data-requirement]") as unknown as FakeElement[]
+    instance,
+    root,
+    items: root.querySelectorAll("[data-requirement]")
   };
 }
 
@@ -716,38 +727,40 @@ function createInput(id: string): FakeHTMLElement {
   return input;
 }
 
-function createMeter(
-  MeterClass: PasswordStrengthMeterConstructor,
-  {
-    inputId,
-    richStatus = false,
-    attributes = {},
-    requirements = [
-      ["length", "At least 12 characters"],
-      ["uppercase", "Includes an uppercase letter"],
-      ["lowercase", "Includes a lowercase letter"],
-      ["number", "Includes a number"],
-      ["symbol", "Includes a symbol"]
-    ]
-  }: {
-    inputId: string;
-    richStatus?: boolean;
-    attributes?: Record<string, string>;
-    requirements?: string[][];
-  }
-): RuntimeMeter {
-  const meter = new MeterClass();
+function createRoot({
+  inputId,
+  richStatus = false,
+  attributes = {},
+  requirements = [
+    ["length", "At least 12 characters"],
+    ["uppercase", "Includes an uppercase letter"],
+    ["lowercase", "Includes a lowercase letter"],
+    ["number", "Includes a number"],
+    ["symbol", "Includes a symbol"]
+  ]
+}: {
+  inputId: string;
+  richStatus?: boolean;
+  attributes?: Record<string, string>;
+  requirements?: string[][];
+}): FakeHTMLElement {
+  const root = getFakeDocument().createElement("div");
 
-  meter.setAttribute("for", inputId);
-  meter.setAttribute("feedback-id", `${inputId}-strength-feedback`);
+  root.setAttribute("data-a11y-password-strength-meter", "");
+  root.setAttribute("data-input-id", inputId);
+  root.setAttribute("data-feedback-id", `${inputId}-strength-feedback`);
 
   for (const [name, value] of Object.entries(attributes)) {
-    meter.setAttribute(name, value);
+    root.setAttribute(name, value);
   }
 
   const feedback = getFakeDocument().createElement("p");
   feedback.id = `${inputId}-strength-feedback`;
   feedback.textContent = "Password strength: Not rated";
+
+  if (attributes["data-feedback-id"] === "") {
+    feedback.id = "password-strength-feedback";
+  }
 
   const list = getFakeDocument().createElement("ul");
   list.className = "a11y-password-strength-meter__requirements";
@@ -757,9 +770,9 @@ function createMeter(
     list.append(createRequirement(id, label, richStatus));
   }
 
-  (meter as unknown as FakeElement).append(feedback, list);
+  root.append(feedback, list);
 
-  return meter;
+  return root;
 }
 
 function createRequirement(
@@ -799,14 +812,20 @@ function createRequirement(
   return item;
 }
 
-function requiredElement(
-  root: FakeElement | RuntimeMeter | undefined,
-  selector: string
-): FakeElement {
+function requiredElement(root: FakeElement | undefined, selector: string): FakeElement {
   const element = root?.querySelector(selector) as FakeElement | null | undefined;
 
   expect(element).toBeTruthy();
   return element as FakeElement;
+}
+
+function asHTMLElement(element: FakeHTMLElement): HTMLElement {
+  return element as unknown as HTMLElement;
+}
+
+function installNoDom(): void {
+  delete (globalThis as unknown as { HTMLElement?: typeof HTMLElement }).HTMLElement;
+  delete (globalThis as unknown as { document?: Document }).document;
 }
 
 function installFakeDom(): void {
@@ -816,7 +835,6 @@ function installFakeDom(): void {
     globalThis as unknown as {
       HTMLElement: typeof HTMLElement;
       CustomEvent: typeof CustomEvent;
-      customElements: CustomElementRegistry;
       document: Document;
     }
   ).HTMLElement = FakeHTMLElement as unknown as typeof HTMLElement;
@@ -824,7 +842,6 @@ function installFakeDom(): void {
     globalThis as unknown as {
       HTMLElement: typeof HTMLElement;
       CustomEvent: typeof CustomEvent;
-      customElements: CustomElementRegistry;
       document: Document;
     }
   ).CustomEvent = FakeEvent as unknown as typeof CustomEvent;
@@ -832,16 +849,6 @@ function installFakeDom(): void {
     globalThis as unknown as {
       HTMLElement: typeof HTMLElement;
       CustomEvent: typeof CustomEvent;
-      customElements: CustomElementRegistry;
-      document: Document;
-    }
-  ).customElements =
-    new FakeCustomElementsRegistry() as unknown as CustomElementRegistry;
-  (
-    globalThis as unknown as {
-      HTMLElement: typeof HTMLElement;
-      CustomEvent: typeof CustomEvent;
-      customElements: CustomElementRegistry;
       document: Document;
     }
   ).document = fakeDocument as unknown as Document;

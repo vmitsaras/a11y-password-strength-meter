@@ -46,7 +46,7 @@ export const docs = {
   name: "A11y Password Strength Meter",
   packageName: "a11y-password-strength-meter",
   description:
-    "Accessible password strength feedback for semantic password fields, built as a vanilla Web Component.",
+    "Accessible password strength feedback for semantic password fields, built as a vanilla TypeScript plugin.",
   repo: "https://github.com/vmitsaras/a11y-password-strength-meter",
   npm: "https://www.npmjs.com/package/a11y-password-strength-meter",
   demo: "https://vmitsaras.github.io/a11y-password-strength-meter/",
@@ -55,16 +55,14 @@ export const docs = {
     pnpm: "pnpm add a11y-password-strength-meter",
     yarn: "yarn add a11y-password-strength-meter"
   },
-  usage: `import {
-  definePasswordStrengthMeter,
-  initPasswordStrengthMeters
-} from "a11y-password-strength-meter";
+  usage: `import { initPasswordStrengthMeters } from "a11y-password-strength-meter";
 import "a11y-password-strength-meter/styles.css";
 
-definePasswordStrengthMeter();
 initPasswordStrengthMeters();`,
   selectors: [
-    "password-strength-meter",
+    "[data-a11y-password-strength-meter]",
+    "[data-input-id]",
+    "[data-feedback-id]",
     "[data-requirement]",
     "[data-requirement-status-text]",
     ".a11y-password-strength-meter__requirements",
@@ -94,28 +92,22 @@ initPasswordStrengthMeters();`,
   ],
   api: [
     {
-      name: "PasswordStrengthMeterElement",
-      type: "typeof HTMLElement",
+      name: "A11yPasswordStrengthMeter",
+      type: "new (root: HTMLElement, options?: PasswordStrengthMeterOptions) => PasswordStrengthMeterInstance",
       description:
-        "Custom element class with update(), destroy(), element, and messages instance members."
-    },
-    {
-      name: "definePasswordStrengthMeter()",
-      type: "(tagName?: string) => typeof PasswordStrengthMeterElement",
-      description:
-        "Registers the password-strength-meter custom element if it has not already been registered."
+        "Plugin class for one data-root password strength meter."
     },
     {
       name: "createPasswordStrengthMeter(root, options)",
-      type: "(root: PasswordStrengthMeterElement, options?: PasswordStrengthMeterOptions) => PasswordStrengthMeterInstance",
+      type: "(root: HTMLElement, options?: PasswordStrengthMeterOptions) => PasswordStrengthMeterInstance",
       description:
-        "Configures and initializes one password strength meter element."
+        "Configures and initializes one data-root password strength meter."
     },
     {
       name: "initPasswordStrengthMeters(options)",
       type: "(options?: PasswordStrengthMeterOptions) => PasswordStrengthMeterInstance[]",
       description:
-        "Initializes every password-strength-meter element in the current document."
+        "Initializes every [data-a11y-password-strength-meter] root in the current document."
     },
     {
       name: "getPasswordStrength(password, options)",
@@ -133,7 +125,7 @@ initPasswordStrengthMeters();`,
       name: "destroy()",
       type: "() => void",
       description:
-        "Removes input listeners, cleans component-added descriptions, clears initialized state, and dispatches a destroy event."
+        "Removes input listeners, cleans plugin-added descriptions, clears initialized state, and dispatches a destroy event."
     }
   ],
   events: [
@@ -141,7 +133,7 @@ initPasswordStrengthMeters();`,
       name: "a11y-password-strength-meter:init",
       detail: "{ instance }",
       description:
-        "Bubbles after the component initializes. The password value is never included."
+        "Bubbles after the plugin initializes. The password value is never included."
     },
     {
       name: "a11y-password-strength-meter:change",
@@ -153,7 +145,7 @@ initPasswordStrengthMeters();`,
       name: "a11y-password-strength-meter:destroy",
       detail: "{ instance }",
       description:
-        "Bubbles when destroy() removes listeners and component-managed state."
+        "Bubbles when destroy() removes listeners and plugin-managed state."
     }
   ],
   styles: {
@@ -174,16 +166,16 @@ initPasswordStrengthMeters();`,
   },
   examples: [
     {
-      name: "Basic",
-      description:
-        "A semantic password field with visible strength feedback, progress semantics, and a requirement checklist.",
-      path: "examples/basic"
-    },
-    {
       name: "Root Vite demos",
       description:
-        "Static Vite demos for the default, German localized, and icon-status variants.",
+        "Static Vite demos for the default, localized labels, and icon-status variants.",
       path: "."
+    },
+    {
+      name: "Registration form with validation",
+      description:
+        "Semantic signup example combining A11y Form Validator errors with local password-strength feedback.",
+      path: "register-form.html"
     }
   ]
 } satisfies PluginDocs;

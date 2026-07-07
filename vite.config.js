@@ -10,8 +10,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        german: resolve(root, 'index-de.html'),
+        localized: resolve(root, 'localized.html'),
         main: resolve(root, 'index.html'),
+        registerForm: resolve(root, 'register-form.html'),
         statusIcons: resolve(root, 'status-icons.html')
       }
     }
