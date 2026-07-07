@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Test a semantic registration form that combines A11y Form Validator errors with local password strength feedback and polite status updates."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html"
+    />
+    <meta
+      property="og:title"
+      content="Registration Form With Password Feedback | A11y Password Strength Meter"
+    />
+    <meta
+      property="og:description"
+      content="Test a semantic registration form that combines A11y Form Validator errors with local password strength feedback and polite status updates."
+    />
+    <meta
+      property="og:url"
+      content="https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A11y Password Strength Meter" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Registration Form With Password Feedback | A11y Password Strength Meter"
+    />
+    <meta
+      name="twitter:description"
+      content="Test a semantic registration form that combines A11y Form Validator errors with local password strength feedback and polite status updates."
+    />
+    <title>
+      Registration Form With Password Feedback | A11y Password Strength Meter
+    </title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html#webpage",
+            "url": "https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html",
+            "name": "Registration Form With Password Feedback | A11y Password Strength Meter",
+            "description": "Test a semantic registration form that combines A11y Form Validator errors with local password strength feedback and polite status updates.",
+            "isPartOf": {
+              "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/#webpage"
+            },
+            "mainEntity": {
+              "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html#software"
+            },
+            "mentions": [
+              {
+                "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html#a11y-form-validator"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html#software",
+            "name": "a11y-password-strength-meter",
+            "description": "Accessible password strength feedback for semantic password fields, built as a vanilla TypeScript plugin.",
+            "codeRepository": "https://github.com/vmitsaras/a11y-password-strength-meter",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "runtimePlatform": "Browser",
+            "version": "1.0.0",
+            "license": "MIT",
+            "keywords": [
+              "accessibility",
+              "password-strength",
+              "vanilla-js",
+              "typescript",
+              "a11y"
+            ],
+            "featureList": [
+              "Local password strength scoring",
+              "Native progress semantics",
+              "Polite live announcements",
+              "Color-independent requirement status text"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "Vasileios Mitsaras",
+              "url": "https://github.com/vmitsaras/",
+              "sameAs": [
+                "https://github.com/vmitsaras/",
+                "https://linkedin.com/in/vasilis-mitsaras"
+              ]
+            },
+            "targetProduct": {
+              "@type": "SoftwareApplication",
+              "name": "Modern web browsers",
+              "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "Any",
+              "runtimePlatform": "Browser"
+            },
+            "sameAs": [
+              "https://github.com/vmitsaras/a11y-password-strength-meter",
+              "https://www.npmjs.com/package/a11y-password-strength-meter"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/register-form.html#a11y-form-validator",
+            "name": "a11y-form-validator",
+            "description": "Accessible, dependency-light form validation plugin for semantic HTML forms",
+            "codeRepository": "https://github.com/vmitsaras/A11y-Form-Validator",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "runtimePlatform": "Browser",
+            "version": "1.0.19",
+            "license": "MIT",
+            "sameAs": [
+              "https://github.com/vmitsaras/A11y-Form-Validator",
+              "https://www.npmjs.com/package/a11y-form-validator"
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/a11y-password-strength-meter/assets/registerForm-Bt4XbAXe.js"></script>
+    <link rel="modulepreload" crossorigin href="/a11y-password-strength-meter/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/a11y-password-strength-meter/assets/registerForm-Eosc7H0X.css">
+  </head>
+  <body>
+    <a class="demo-skip-link" href="#example-title">Skip to example</a>
+
+    <main class="demo-page">
+      <header class="demo-hero">
+        <nav class="site-nav" aria-label="Demo pages">
+          <a class="site-nav__brand" href="./">
+            A11y Password Strength Meter
+          </a>
+          <div class="site-nav__links">
+            <a href="./localized.html">Localized labels</a>
+            <a href="./status-icons.html">Status icons</a>
+            <a href="./register-form.html" aria-current="page">Register form</a>
+          </div>
+        </nav>
+
+        <p class="demo-eyebrow">Plugin example</p>
+        <h1>Registration form with accessible password feedback</h1>
+        <p>
+          A team signup form combines native HTML constraints, A11y Form
+          Validator error handling, and this package's local password-strength
+          meter without sending or storing password values.
+        </p>
+      </header>
+
+      <section class="demo-brief" aria-labelledby="scenario-title">
+        <div>
+          <p class="demo-eyebrow">Scenario</p>
+          <h2 id="scenario-title">Create a workspace account draft</h2>
+        </div>
+        <p>
+          A developer wants validation errors, a focusable error summary, and
+          password-strength guidance to work together on a semantic registration
+          form. The example stops at local validation; no account is created.
+        </p>
+      </section>
+
+      <section class="demo-instructions" aria-labelledby="try-title">
+        <div>
+          <p class="demo-eyebrow">Try it</p>
+          <h2 id="try-title">Validation and strength checks</h2>
+        </div>
+        <ul>
+          <li>Submit the empty form and confirm focus moves to the summary.</li>
+          <li>
+            Try <code>demo user</code> as the username, then fix it to
+            <code>aaa</code> or <code>demo_user</code>.
+          </li>
+          <li>
+            Type <code>password</code>, then try a longer mixed password such
+            as <code>QuarterlyShip17!</code>.
+          </li>
+          <li>
+            Leave the confirmation different from the password and review the
+            inline error text.
+          </li>
+          <li>
+            Use only the keyboard to reach every field, summary link, and
+            button.
+          </li>
+        </ul>
+      </section>
+
+      <section class="demo-stage" aria-labelledby="example-title">
+        <div class="demo-stage__intro">
+          <p class="demo-eyebrow">Example</p>
+          <h2 id="example-title">Register form</h2>
+          <p>
+            The form uses real labels, native constraints,
+            <a href="https://github.com/vmitsaras/A11y-Form-Validator">
+              A11y Form Validator
+            </a>
+            for errors, and a data-root password meter beside the password input.
+          </p>
+        </div>
+
+        <form
+          class="demo-register-form"
+          id="register-form"
+          action="#"
+          method="post"
+          data-a11y-form-validator
+        >
+          <div class="demo-field">
+            <label for="register-username">Username</label>
+            <input
+              class="demo-input"
+              id="register-username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+              minlength="3"
+              maxlength="24"
+              pattern="[a-z0-9_]+"
+              aria-describedby="register-username-help"
+              data-message-required="Choose a username."
+              data-message-min-length="Use at least 3 characters."
+              data-message-pattern="Use lowercase letters, numbers, and underscores only."
+            />
+            <p class="demo-help" id="register-username-help">
+              Use 3 to 24 characters.
+            </p>
+          </div>
+
+          <div class="demo-field">
+            <label for="register-password">Password</label>
+            <input
+              class="demo-input"
+              id="register-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              required
+              minlength="12"
+              aria-describedby="register-password-help register-password-strength-feedback"
+              data-message-required="Create a password."
+              data-message-min-length="Use at least 12 characters."
+            />
+            <p class="demo-help" id="register-password-help">
+              Aim for at least 12 characters with mixed case, a number, and a
+              symbol.
+            </p>
+
+            <div
+              class="demo-meter"
+              data-a11y-password-strength-meter
+              data-input-id="register-password"
+              data-feedback-id="register-password-strength-feedback"
+              data-min-length="12"
+              data-live-template="Registration password strength: {label}"
+              data-progress-label="Registration password strength score"
+              data-requirements-label="Registration password requirements"
+              data-requirements-summary-template="{met} of {total} password checks met"
+            >
+              <p id="register-password-strength-feedback">
+                Password strength: Not rated
+              </p>
+              <ul
+                class="a11y-password-strength-meter__requirements"
+                aria-label="Registration password requirements"
+              >
+                <li data-requirement="length" data-length="12" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    At least 12 characters
+                  </span>
+                </li>
+                <li data-requirement="uppercase" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes an uppercase letter
+                  </span>
+                </li>
+                <li data-requirement="lowercase" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes a lowercase letter
+                  </span>
+                </li>
+                <li data-requirement="number" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes a number
+                  </span>
+                </li>
+                <li data-requirement="symbol" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Needed
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Includes a symbol
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="demo-field">
+            <label for="register-password-confirm">Confirm password</label>
+            <input
+              class="demo-input"
+              id="register-password-confirm"
+              name="passwordConfirm"
+              type="password"
+              autocomplete="new-password"
+              required
+              data-same-as="#register-password"
+              aria-describedby="register-password-confirm-help"
+              data-message-required="Confirm the password."
+              data-message-same-as="The confirmation must match Password."
+            />
+            <p class="demo-help" id="register-password-confirm-help">
+              Re-enter the password so the validator can check both fields.
+            </p>
+          </div>
+
+          <div class="demo-field demo-field--checkbox">
+            <input
+              class="demo-checkbox"
+              id="register-terms"
+              name="terms"
+              type="checkbox"
+              required
+              data-message-checked="Agree to the demo terms before continuing."
+            />
+            <label for="register-terms">
+              I understand this demo validates locally and does not create an
+              account.
+            </label>
+          </div>
+
+          <p
+            class="demo-form-status"
+            id="register-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            No registration has been submitted.
+          </p>
+
+          <div class="demo-actions">
+            <button class="demo-button demo-button--primary" type="submit">
+              Validate registration
+            </button>
+            <button class="demo-button" type="button" data-demo-reset>
+              Reset form
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="demo-notes" aria-labelledby="a11y-title">
+        <div>
+          <p class="demo-eyebrow">Accessibility notes</p>
+          <h2 id="a11y-title">What to inspect</h2>
+        </div>
+        <ul>
+          <li>
+            The form starts as semantic HTML with labels, helper text, native
+            constraints, and a normal submit button.
+          </li>
+          <li>
+            A11y Form Validator renders inline errors, connects them to fields,
+            and adds a focusable error summary after blocked submits.
+          </li>
+          <li>
+            The password meter keeps visible strength text, a native
+            <code>&lt;progress&gt;</code>, requirement status text, and polite
+            strength announcements.
+          </li>
+          <li>
+            Keyboard behavior remains native: Tab moves through fields and
+            summary links, Space toggles the checkbox, and Enter submits.
+          </li>
+          <li>
+            The demo has no animations beyond browser focus behavior; both
+            package styles include reduced-motion safeguards.
+          </li>
+          <li>
+            Screen reader behavior should be verified with the target browser
+            and assistive technology before shipping a production form.
+          </li>
+        </ul>
+      </section>
+
+      <section class="demo-developer-notes" aria-labelledby="developer-title">
+        <div>
+          <p class="demo-eyebrow">Developer notes</p>
+          <h2 id="developer-title">Copy path</h2>
+        </div>
+        <div class="demo-developer-grid">
+          <div>
+            <h3>Selectors and CSS</h3>
+            <ul>
+              <li>
+                Password meter root:
+                <code>[data-a11y-password-strength-meter]</code>.
+              </li>
+              <li>Observed input: <code>data-input-id</code>.</li>
+              <li>
+                Feedback hook: <code>data-feedback-id</code> plus
+                <code>aria-describedby</code>.
+              </li>
+              <li>
+                Validator root: <code>[data-a11y-form-validator]</code>.
+              </li>
+              <li>
+                Import <code>a11y-password-strength-meter/styles.css</code> and
+                <code>a11y-form-validator/styles.css</code> in app code.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Initialization</h3>
+            <pre><code>import { initPasswordStrengthMeters } from "a11y-password-strength-meter";
+import {
+  createDefaultPreset,
+  createFormValidator
+} from "a11y-form-validator";
+
+initPasswordStrengthMeters();
+
+createFormValidator(form, {
+  ...createDefaultPreset(),
+  validateOn: ["submit", "blur", "input", "change"]
+});</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-limitations" aria-labelledby="limits-title">
+        <div>
+          <p class="demo-eyebrow">Limitations</p>
+          <h2 id="limits-title">Local guidance only</h2>
+        </div>
+        <p>
+          This example demonstrates UI guidance and client-side validation. A
+          real registration system still needs backend validation, rate limits,
+          account creation, credential storage controls, and security review.
+          The demo intentionally does not submit, store, log, or transmit
+          password values.
+        </p>
+      </section>
+    </main>
+
+    <footer class="demo-footer" data-demo-footer>
+      <div class="demo-footer__inner">
+        <div class="demo-footer__brand">
+          <p class="demo-footer__eyebrow">Accessibility plugin demo</p>
+
+          <p class="demo-footer__credit">
+            <span class="demo-footer__plugin">
+              A11y Password Strength Meter
+            </span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            Built by
+            <a class="demo-footer__link" href="https://github.com/vmitsaras">
+              Vasileios Mitsaras
+            </a>
+          </p>
+
+          <p class="demo-footer__meta">
+            <span>a11y-password-strength-meter</span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            <span>MIT License</span>
+          </p>
+        </div>
+
+        <nav class="demo-footer__nav" aria-label="Project links">
+          <ul class="demo-footer__links">
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://github.com/vmitsaras/a11y-password-strength-meter"
+              >
+                GitHub repository
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://www.npmjs.com/package/a11y-password-strength-meter"
+              >
+                npm package
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://vmitsaras.github.io/a11y-password-strength-meter/"
+              >
+                Documentation
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Teste die deutsch lokalisierte Passwortstärkeanzeige mit sichtbarem Feedback, Fortschrittssemantik und höflichen Live-Meldungen."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://vmitsaras.github.io/a11y-password-strength-meter/localized.html"
+    />
+    <meta
+      property="og:title"
+      content="Localized Password Strength Labels | A11y Password Strength Meter"
+    />
+    <meta
+      property="og:description"
+      content="Teste die deutsch lokalisierte Passwortstärkeanzeige mit sichtbarem Feedback, Fortschrittssemantik und höflichen Live-Meldungen."
+    />
+    <meta
+      property="og:url"
+      content="https://vmitsaras.github.io/a11y-password-strength-meter/localized.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A11y Password Strength Meter" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Localized Password Strength Labels | A11y Password Strength Meter"
+    />
+    <meta
+      name="twitter:description"
+      content="Teste die deutsch lokalisierte Passwortstärkeanzeige mit sichtbarem Feedback, Fortschrittssemantik und höflichen Live-Meldungen."
+    />
+    <title>Localized Password Strength Labels | A11y Password Strength Meter</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/localized.html#webpage",
+            "url": "https://vmitsaras.github.io/a11y-password-strength-meter/localized.html",
+            "name": "Localized Password Strength Labels | A11y Password Strength Meter",
+            "description": "Teste die deutsch lokalisierte Passwortstärkeanzeige mit sichtbarem Feedback, Fortschrittssemantik und höflichen Live-Meldungen.",
+            "mainEntity": {
+              "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/localized.html#software"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://vmitsaras.github.io/a11y-password-strength-meter/localized.html#software",
+            "name": "a11y-password-strength-meter",
+            "description": "Accessible password strength feedback for semantic password fields, built as a vanilla TypeScript plugin.",
+            "url": "https://www.npmjs.com/package/a11y-password-strength-meter",
+            "codeRepository": "https://github.com/vmitsaras/a11y-password-strength-meter",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "runtimePlatform": "Browser",
+            "version": "0.1.0",
+            "license": "MIT",
+            "keywords": [
+              "accessibility",
+              "password-strength",
+              "vanilla-js",
+              "typescript",
+              "a11y"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "Vasilis Mitsaras"
+            },
+            "sameAs": [
+              "https://github.com/vmitsaras/a11y-password-strength-meter",
+              "https://www.npmjs.com/package/a11y-password-strength-meter"
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/a11y-password-strength-meter/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/a11y-password-strength-meter/assets/main-r2WA4pGy.js"></script>
+    <link rel="stylesheet" crossorigin href="/a11y-password-strength-meter/assets/main-DzoqNyiw.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#demo">Skip to demo</a>
+
+    <header class="site-header">
+      <div class="page-shell page-shell--header">
+        <nav class="site-nav" aria-label="Demo pages">
+          <a class="site-nav__brand" href="./">
+            A11y Password Strength Meter
+          </a>
+          <div class="site-nav__links">
+            <a href="./localized.html" aria-current="page">Localized labels</a>
+            <a href="./status-icons.html">Status icons</a>
+            <a href="./register-form.html">Register form</a>
+          </div>
+        </nav>
+
+        <div class="hero">
+          <p class="eyebrow">Localized labels demo</p>
+          <h1 id="page-title">Passwortstärkeanzeige</h1>
+          <p>
+            Diese Variante nutzt deutsche Texte für Stärkegrade,
+            Anforderungsstatus, Fortschrittswerte und höfliche
+            Screenreader-Meldungen.
+          </p>
+          <nav class="hero-actions" aria-label="Project links">
+            <a href="https://github.com/vmitsaras/a11y-password-strength-meter">
+              GitHub repository
+            </a>
+            <a href="https://www.npmjs.com/package/a11y-password-strength-meter">
+              npm package
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="page-shell demo-section"
+        id="demo"
+        aria-labelledby="demo-title"
+      >
+        <div class="demo-section__copy">
+          <p class="eyebrow">Localized labels</p>
+          <h2 id="demo-title">Lokalisiertes Feedback testen</h2>
+          <p>
+            Gib ein Beispielpasswort ein, um visuelle Hinweise, semantischen
+            Fortschritt und höfliche Screenreader-Rückmeldungen zusammen zu
+            sehen.
+          </p>
+          <ul class="demo-cues">
+            <li>Alle sichtbaren Statusmeldungen sind in der Seite verfasst.</li>
+            <li>Die Passwortbewertung bleibt lokal im Browser.</li>
+            <li>Text und Fortschritt vermitteln den Zustand ohne reine Farbe.</li>
+          </ul>
+        </div>
+
+        <div class="demo-panel">
+          <form class="password-demo" novalidate>
+            <div class="field-group">
+              <label for="password">Passwort erstellen</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                aria-describedby="password-help password-strength-feedback"
+              />
+              <p id="password-help" class="helper-text">
+                Verwende mindestens 12 Zeichen mit Groß- und Kleinbuchstaben,
+                einer Zahl und einem Sonderzeichen.
+              </p>
+            </div>
+
+            <div
+              data-a11y-password-strength-meter
+              data-input-id="password"
+              data-feedback-id="password-strength-feedback"
+              data-strength-label-not-rated="Nicht bewertet"
+              data-strength-label-too-weak="Zu schwach"
+              data-strength-label-weak="Schwach"
+              data-strength-label-fair="Mittel"
+              data-strength-label-strong="Stark"
+              data-strength-label-very-strong="Sehr stark"
+              data-met-text="Erfüllt"
+              data-needed-text="Fehlt"
+              data-strength-template="Passwortstärke: {label}"
+              data-requirements-summary-template="{met} von {total} Anforderungen erfüllt"
+              data-live-template="Passwortstärke: {label}"
+              data-progress-label="Passwortstärke"
+              data-progress-value-template="{label}, {score} von {max}"
+              data-requirements-label="Passwortanforderungen"
+            >
+              <p id="password-strength-feedback">Passwortstärke: Nicht bewertet</p>
+              <ul
+                class="a11y-password-strength-meter__requirements"
+                aria-label="Passwortanforderungen"
+              >
+                <li data-requirement="length" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Fehlt
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Mindestens 12 Zeichen
+                  </span>
+                </li>
+                <li data-requirement="uppercase" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Fehlt
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Enthält einen Großbuchstaben
+                  </span>
+                </li>
+                <li data-requirement="lowercase" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Fehlt
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Enthält einen Kleinbuchstaben
+                  </span>
+                </li>
+                <li data-requirement="number" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Fehlt
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Enthält eine Zahl
+                  </span>
+                </li>
+                <li data-requirement="symbol" data-met="false">
+                  <span class="a11y-password-strength-meter__requirement-status">
+                    Fehlt
+                  </span>
+                  <span class="a11y-password-strength-meter__requirement-text">
+                    Enthält ein Sonderzeichen
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="content-band" aria-labelledby="localization-notes-title">
+        <div class="page-shell docs-layout">
+          <article class="docs-section">
+            <p class="eyebrow">Developer notes</p>
+            <h2 id="localization-notes-title">How this localization works</h2>
+            <p>
+              The plugin reads localized copy from authored HTML and optional
+              message overrides. Translate the label, helper text, feedback
+              paragraph, requirement text, and message attributes in the page
+              language, then connect the meter to the input with
+              <code>data-input-id</code>.
+            </p>
+            <pre><code>&lt;div
+  data-a11y-password-strength-meter
+  data-input-id="password"
+  data-feedback-id="password-strength-feedback"
+  data-strength-label-weak="Schwach"
+  data-met-text="Erfüllt"
+  data-needed-text="Fehlt"
+  data-live-template="Passwortstärke: {label}"
+  data-progress-value-template="{label}, {score} von {max}"
+&gt;
+  &lt;p id="password-strength-feedback"&gt;
+    Passwortstärke: Nicht bewertet
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+
+          <aside
+            class="docs-section docs-section--compact"
+            aria-labelledby="localization-checklist-title"
+          >
+            <p class="eyebrow">Checklist</p>
+            <h2 id="localization-checklist-title">Keep the wiring accessible</h2>
+            <ul class="plain-list">
+              <li>Set the correct document or container language.</li>
+              <li>Translate visible requirement text in the authored HTML.</li>
+              <li>Translate strength labels, status words, and templates.</li>
+              <li>
+                Keep <code>aria-describedby</code> connected to helper and
+                feedback text.
+              </li>
+              <li>
+                For JavaScript setup, pass the same copy through the
+                <code>messages</code> option instead of data attributes.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="demo-footer" data-demo-footer>
+      <div class="demo-footer__inner">
+        <div class="demo-footer__brand">
+          <p class="demo-footer__eyebrow">Accessibility plugin demo</p>
+
+          <p class="demo-footer__credit">
+            <span class="demo-footer__plugin">
+              A11y Password Strength Meter
+            </span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            Built by
+            <a class="demo-footer__link" href="https://github.com/vmitsaras">
+              Vasileios Mitsaras
+            </a>
+          </p>
+
+          <p class="demo-footer__meta">
+            <span>a11y-password-strength-meter</span>
+            <span class="demo-footer__separator" aria-hidden="true">&middot;</span>
+            <span>MIT License</span>
+          </p>
+        </div>
+
+        <nav class="demo-footer__nav" aria-label="Project links">
+          <ul class="demo-footer__links">
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://github.com/vmitsaras/a11y-password-strength-meter"
+              >
+                GitHub repository
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://www.npmjs.com/package/a11y-password-strength-meter"
+              >
+                npm package
+              </a>
+            </li>
+            <li class="demo-footer__item">
+              <a
+                class="demo-footer__link"
+                href="https://vmitsaras.github.io/a11y-password-strength-meter/"
+              >
+                Documentation
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+  </body>
+</html>
